@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sintra Barber Spot · Barbearia no centro de Sintra</title>
+<meta name="description" content="Sintra Barber Spot — barbearia no centro de Sintra. Cortes, degradê e barba. Ligue 936 906 062.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#161b26; --ink2:#1f2633; --card:#252d3b; --line:#344055;
+    --cream:#f4ede2; --muted:#a8b0bf; --red:#d23b3b; --blue:#2f6fd6; --gold:#e0b86a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--ink);color:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  h1,h2,.display{font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:.04em;font-weight:400;line-height:1}
+  h2{font-size:44px;margin:0 0 8px}
+  .kicker{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+  .lead{color:var(--muted);margin:0 0 28px;max-width:560px}
+  section{padding:72px 0}
+
+  /* faixa barber pole */
+  .pole{height:8px;background:repeating-linear-gradient(-45deg,var(--red) 0 14px,var(--cream) 14px 28px,var(--blue) 28px 42px,var(--cream) 42px 56px);background-size:79px 8px;animation:spin 3s linear infinite}
+  @keyframes spin{to{background-position:79px 0}}
+  @media (prefers-reduced-motion:reduce){.pole{animation:none}}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:20;background:rgba(22,27,38,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-family:"Bebas Neue",sans-serif;font-size:26px;letter-spacing:.08em;text-decoration:none}
+  .brand span{color:var(--gold)}
+  .nav-call{font-size:14px;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--cream);color:var(--ink)}
+
+  /* hero */
+  .hero{position:relative;padding:48px 0 64px;overflow:hidden}
+  .hero-grid{display:grid;gap:36px;align-items:center}
+  .hero h1{font-size:clamp(64px,17vw,128px);margin:0}
+  .hero h1 em{font-style:normal;display:block;color:var(--gold);font-size:.42em;letter-spacing:.32em;margin-top:6px}
+  .hero p.sub{font-size:18px;color:var(--muted);margin:18px 0 26px;max-width:460px}
+  .hero p.sub strong{color:var(--cream);font-weight:600}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:600;text-decoration:none;font-size:16px;transition:transform .15s}
+  .btn:active{transform:scale(.97)}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-primary{background:var(--gold);color:var(--ink)}
+  .btn-ghost{border:1.5px solid var(--line);color:var(--cream)}
+  .btn-wa{background:#25d366;color:#0b2a17}
+  .photo{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);aspect-ratio:4/5;max-height:560px}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo .tag{position:absolute;left:14px;bottom:14px;background:rgba(22,27,38,.85);backdrop-filter:blur(6px);padding:8px 12px;border-radius:10px;font-size:13px;font-weight:500}
+  .open-badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--ink2);border:1px solid var(--line);margin-bottom:18px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+  .dot.on{background:#3ecf7a;box-shadow:0 0 0 4px rgba(62,207,122,.2)}
+  .dot.off{background:var(--red)}
+
+  /* destaques */
+  .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:36px}
+  .fact{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .fact b{display:block;font-family:"Bebas Neue",sans-serif;font-size:30px;font-weight:400;letter-spacing:.04em;color:var(--gold);line-height:1}
+  .fact span{font-size:13px;color:var(--muted)}
+
+  /* serviços */
+  .services{background:var(--cream);color:var(--ink)}
+  .services .lead{color:#5b6372}
+  .services .kicker{color:var(--red)}
+  .menu{display:grid;gap:4px}
+  .item{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px dashed #cfc5b4}
+  .item:last-child{border-bottom:0}
+  .ico{width:44px;height:44px;border-radius:12px;background:var(--ink);display:grid;place-items:center}
+  .ico svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .item h3{margin:0;font-size:17px;font-weight:700}
+  .item p{margin:2px 0 0;font-size:14px;color:#5b6372}
+  .price{font-family:"Bebas Neue",sans-serif;font-size:32px;letter-spacing:.03em}
+  .price small{font-size:18px}
+  .note{font-size:13px;color:#6f7685;margin-top:18px}
+  .pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+  .chip{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:#e7ddcc}
+
+  /* turistas */
+  .visit{background:linear-gradient(135deg,#1f2633,#161b26)}
+  .visit-card{display:grid;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;position:relative;overflow:hidden}
+  .visit-card::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(224,184,106,.22),transparent 70%)}
+  .visit h3{font-size:22px;margin:0}
+  .en{font-size:14px;color:var(--muted);border-left:3px solid var(--gold);padding-left:12px;margin:0}
+
+  /* horário */
+  .hours{display:grid;gap:28px}
+  table{width:100%;border-collapse:collapse;font-size:16px}
+  td{padding:14px 4px;border-bottom:1px solid var(--line)}
+  td:last-child{text-align:right;font-weight:600}
+  tr.today td{color:var(--gold)}
+  tr.closed td:last-child{color:var(--muted);font-weight:500}
+  .hours .note{color:var(--muted)}
+
+  /* mapa */
+  .map{border-radius:18px;overflow:hidden;border:1px solid var(--line);height:340px;background:var(--ink2)}
+  .map iframe{width:100%;height:100%;border:0;filter:grayscale(.3) contrast(1.05)}
+  .addr{display:flex;gap:12px;align-items:flex-start;margin:0 0 20px}
+  .addr svg{width:22px;height:22px;flex:none;stroke:var(--gold);fill:none;stroke-width:2;margin-top:2px}
+
+  /* contactos */
+  .contact{text-align:center}
+  .contact .btns{justify-content:center}
+  .contact .phone{font-family:"Bebas Neue",sans-serif;font-size:clamp(48px,12vw,80px);text-decoration:none;display:block;margin:10px 0 24px;letter-spacing:.04em}
+  .contact .note{color:var(--muted)}
+
+  footer{border-top:1px solid var(--line);padding:28px 0 100px;font-size:13px;color:var(--muted);text-align:center}
+  footer a{color:var(--gold);text-decoration:none}
+
+  /* barra fixa mobile */
+  .bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .bar a{justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+
+  @media (min-width:820px){
+    .hero{padding:72px 0 88px}
+    .hero-grid{grid-template-columns:1.1fr .9fr}
+    .facts{grid-template-columns:repeat(4,1fr)}
+    .hours{grid-template-columns:1fr 1fr;align-items:start}
+    .visit-card{grid-template-columns:1fr 1fr;align-items:center;padding:40px}
+    .bar{display:none}
+    footer{padding-bottom:28px}
+    h2{font-size:56px}
+  }
+</style>
+</head>
+<body>
+
+<div class="pole" aria-hidden="true"></div>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">Sintra <span>Barber Spot</span></a>
+    <a class="nav-call" href="tel:+351936906062">Ligar</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="open-badge" id="status"><span class="dot"></span><span>Horário de hoje</span></div>
+      <h1>Sintra<em>Barber Spot</em></h1>
+      <p class="sub">Barbearia no <strong>centro de Sintra</strong>. Cortes à máquina e tesoura, degradê e barba à lâmina — por um barbeiro com <strong>mais de 10 anos de experiência</strong>, no Brasil e em Portugal.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="tel:+351936906062">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          Marcar: 936 906 062
+        </a>
+        <a class="btn btn-ghost" href="#servicos">Ver preços</a>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="img/fachada.jpg" alt="Fachada da Sintra Barber Spot, com letreiro Barbearia e poste de barbeiro" width="647" height="757">
+      <div class="tag">📍 Rua Cap. Mário Alberto Soares Pimentel, 9</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact"><b>10+ anos</b><span>de experiência</span></div>
+      <div class="fact"><b>desde 5 €</b><span>barba à máquina</span></div>
+      <div class="fact"><b>6 dias</b><span>por semana</span></div>
+      <div class="fact"><b>MB Way</b><span>e dinheiro</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="services" id="servicos">
+  <div class="wrap">
+    <p class="kicker">Serviços</p>
+    <h2>Cortes &amp; barba</h2>
+    <p class="lead">Preços simples, sem surpresas. Ligue para marcar a sua hora.</p>
+    <div class="menu">
+      <div class="item">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></div>
+        <div><h3>Corte simples</h3><p>Máquina e tesoura</p></div>
+        <div class="price">12<small>€</small></div>
+      </div>
+      <div class="item">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20c2-6 4-9 8-9s6 3 8 9"/><path d="M6 14h12M7.5 11h9M9 8h6"/></svg></div>
+        <div><h3>Corte degradê</h3><p>Fade à medida</p></div>
+        <div class="price">13<small>€</small></div>
+      </div>
+      <div class="item">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M7 7h10M10 12h4M10 16h4"/></svg></div>
+        <div><h3>Corte à máquina</h3><p>Pente único</p></div>
+        <div class="price">10<small>€</small></div>
+      </div>
+      <div class="item">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 15 15 3l3 3L6 18H3z"/><path d="M13 5l3 3"/><path d="M14 21h7"/></svg></div>
+        <div><h3>Barba à lâmina</h3><p>Barbear tradicional</p></div>
+        <div class="price">10<small>€</small></div>
+      </div>
+      <div class="item">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 10c0 6 3 10 6 10s6-4 6-10"/><path d="M9 14c1 1 2 1.5 3 1.5s2-.5 3-1.5"/><path d="M6 10V7M18 10V7"/></svg></div>
+        <div><h3>Barba à máquina</h3><p>Rápido e certinho</p></div>
+        <div class="price">5<small>€</small></div>
+      </div>
+    </div>
+    <div class="pay"><span class="chip">💳 MB Way</span><span class="chip">💶 Dinheiro</span></div>
+    <p class="note">Preços conforme publicados no diretório Sintra Vila Digital — a confirmar com a barbearia.</p>
+  </div>
+</section>
+
+<section class="visit">
+  <div class="wrap">
+    <div class="visit-card">
+      <div>
+        <p class="kicker">De passagem por Sintra?</p>
+        <h3>Entre a visita aos palácios e o travesseiro, um corte fresco.</h3>
+      </div>
+      <p class="en"><strong>Visiting Sintra?</strong> Barbershop in Sintra town centre — haircuts from €10, fades and hot-razor shaves. Call <a href="tel:+351936906062">+351 936 906 062</a> to book.</p>
+    </div>
+  </div>
+</section>
+
+<section id="horario">
+  <div class="wrap hours">
+    <div>
+      <p class="kicker">Horário</p>
+      <h2>Quando estamos abertos</h2>
+      <table id="tabela">
+        <tr data-d="1"><td>Segunda</td><td>14:00 – 20:00</td></tr>
+        <tr data-d="2"><td>Terça</td><td>09:00 – 20:00</td></tr>
+        <tr data-d="3"><td>Quarta</td><td>09:00 – 20:00</td></tr>
+        <tr data-d="4"><td>Quinta</td><td>09:00 – 20:00</td></tr>
+        <tr data-d="5"><td>Sexta</td><td>09:00 – 20:00</td></tr>
+        <tr data-d="6"><td>Sábado</td><td>09:00 – 17:00</td></tr>
+        <tr data-d="0" class="closed"><td>Domingo</td><td>Encerrado</td></tr>
+      </table>
+      <p class="note">Hora de almoço variável — ligue antes para confirmar disponibilidade.</p>
+    </div>
+    <div id="morada">
+      <p class="kicker">Onde estamos</p>
+      <p class="addr"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span>Rua Capitão Mário Alberto Soares Pimentel, 9<br>2710-589 Sintra</span></p>
+      <div class="map">
+        <iframe loading="lazy" title="Mapa da Sintra Barber Spot" src="https://www.google.com/maps?q=Rua+Capit%C3%A3o+M%C3%A1rio+Alberto+Soares+Pimentel+9,+2710-589+Sintra&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contactos">
+  <div class="wrap">
+    <p class="kicker">Marcações</p>
+    <h2>Reserve a sua hora</h2>
+    <a class="phone" href="tel:+351936906062">936 906 062</a>
+    <div class="btns">
+      <a class="btn btn-primary" href="tel:+351936906062">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        Ligar agora
+      </a>
+      <a class="btn btn-wa" href="https://wa.me/351936906062?text=Ol%C3%A1!%20Queria%20marcar%20um%20corte." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+    <p class="note" style="margin-top:20px">Botão de WhatsApp de exemplo (usa o mesmo número; a confirmar). Pagamento no local: MB Way ou dinheiro.</p>
+    <p class="note"><a href="https://instagram.com/sintrabarberspot" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">Instagram · @sintrabarberspot</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Sintra Barber Spot · Rua Capitão Mário Alberto Soares Pimentel, 9, 2710-589 Sintra · 936 906 062</p>
+    <p>Demonstração criada pela Brothers Code · <a href="https://brotherscode.pro">brotherscode.pro</a></p>
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="btn btn-primary" href="tel:+351936906062">Ligar</a>
+  <a class="btn btn-wa" href="https://wa.me/351936906062" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+  // Destaca o dia de hoje e mostra se está aberto (hora de Lisboa)
+  (function(){
+    var horas={0:null,1:[14,20],2:[9,20],3:[9,20],4:[9,20],5:[9,20],6:[9,17]};
+    var agora;
+    try{agora=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Lisbon'}));}catch(e){agora=new Date();}
+    var d=agora.getDay(), h=agora.getHours()+agora.getMinutes()/60;
+    var row=document.querySelector('#tabela tr[data-d="'+d+'"]'); if(row) row.classList.add('today');
+    var s=document.getElementById('status'), dot=s.querySelector('.dot'), txt=s.querySelector('span:last-child');
+    var hj=horas[d];
+    if(hj && h>=hj[0] && h<hj[1]){dot.classList.add('on');txt.textContent='Aberto agora · até às '+hj[1]+':00';}
+    else{dot.classList.add('off');
+      var n=null; for(var i=0;i<8;i++){var dd=(d+i)%7, x=horas[dd]; if(x && (i>0 || h<x[0])){n={i:i,h:x[0]};break;}}
+      var dias=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+      txt.textContent= n ? 'Fechado · abre '+(n.i===0?'hoje':n.i===1?'amanhã':dias[(d+n.i)%7])+' às '+String(n.h).padStart(2,'0')+':00' : 'Fechado';
+    }
+  })();
+</script>
+</body>
+</html>
