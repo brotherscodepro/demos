@@ -1,327 +1,363 @@
 <!DOCTYPE html>
+<!-- Ideia: a página é o cartaz da porta da casa, aquele losango partido em quatro. Aqui está vivo: vê-se a grelha de cima, com a brasa a respirar por baixo. Cada quarto leva à sua parte do menu, e o que se escolhe vira a frase para dizer ao telefone. Depois sai-se para a esplanada na calçada. -->
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Churrasqueira Sabor Lisboa · Frango no carvão no Mercado de Arroios</title>
-<meta name="description" content="Churrasqueira Sabor Lisboa: frango e grelhados no carvão no Mercado de Arroios, Lisboa. Comer no local, esplanada e take-away.">
-<meta name="theme-color" content="#14110e">
+<title>Churrasqueira Sabor Lisboa · Mercado de Arroios</title>
+<meta name="description" content="Frango, entremeada, entrecosto e peixe na grelha. Restaurante e take-away na Rua Ângela Pinto 21, no Mercado de Arroios, em Lisboa. Encomendas: 218 475 986.">
+<meta name="theme-color" content="#0c3a2d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Asap:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --carvao:#14110e; --carvao2:#1e1a16; --brasa:#ec6a2c; --brasa2:#ffb347;
-    --verde:#1f4a37; --verde2:#2d6a4f; --creme:#f7f0e4; --texto:#2a231d; --suave:#7a6d60;
-    --raio:18px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--creme);color:var(--texto);line-height:1.55;-webkit-font-smoothing:antialiased}
-  img{max-width:100%;display:block}
-  a{color:inherit}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-  h1,h2,.display{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px;text-transform:uppercase;line-height:1.02;margin:0}
-  h2{font-size:clamp(32px,8vw,48px)}
-  .kicker{font-size:13px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--brasa)}
+:root{
+  --porta:#0c3a2d; --porta2:#082a20; --caixilho:#1d5a47;
+  --letras:#f3d667; --verm:#ae1230; --toldo:#17191b;
+  --papel:#f6f7f3; --pedra:#dcdad4; --tinta:#1c211e; --cinza:#545b56;
+  --cartaz:"Abril Fatface","Bodoni MT",Didot,Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 18px/1.5 Asap,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3,p,table,ul{margin:0}
+h1,h2,h3{font-family:var(--cartaz);font-weight:400;text-wrap:balance}
+h2{font-size:clamp(33px,4.6vw,54px);line-height:1.08}
+a{color:inherit}
+img{display:block;max-width:100%}
+.dentro{width:min(1180px,100% - 44px);margin-inline:auto}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;background:var(--verm);color:#fff;font-weight:700;font-size:19px;text-decoration:none;border-radius:3px;font-variant-numeric:tabular-nums;transition:background .15s}
+.botao:hover{background:#8f0d26}
+:focus-visible{outline:3px solid var(--letras);outline-offset:3px}
+main :focus-visible{outline-color:var(--verm)}
+.topo :focus-visible{outline-color:var(--letras)}
 
-  /* navegação */
-  nav{position:sticky;top:0;z-index:20;background:rgba(20,17,14,.92);backdrop-filter:blur(8px);color:var(--creme)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-  .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-  .logo .display{font-size:20px;color:var(--creme)}
-  .logo .display span{color:var(--brasa)}
-  .nav-links{display:none;gap:26px;font-size:14px;font-weight:500}
-  .nav-links a{text-decoration:none;opacity:.85}
-  .nav-links a:hover{opacity:1;color:var(--brasa2)}
-  .nav-call{background:var(--brasa);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px}
+/* ---------- a porta ---------- */
+.topo{position:relative;background:var(--porta);color:#fff;overflow:hidden;isolation:isolate}
+.topo::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(90% 60% at 50% 55%,#14513f 0,var(--porta) 60%,var(--porta2) 100%)}
+#fumo{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.topo .dentro{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:24px 0 34px}
+.nome{line-height:1;position:relative;z-index:2}
+.nome b{display:block;font-weight:400;color:var(--letras);font-size:min(10.4vw,46px);letter-spacing:.005em;text-transform:uppercase}
+.nome span{display:block;font-size:min(7vw,31px);margin-top:5px;text-transform:uppercase}
+.losango{position:relative;width:min(100%,43vh + 20px,400px);min-width:290px;aspect-ratio:1;margin:12px 0 4px}
+.losango svg{position:absolute;inset:-2.2%;width:104.4%;height:104.4%;overflow:visible}
+.q{position:absolute;width:50%;height:50%;clip-path:polygon(50% 1.6%,98.4% 50%,50% 98.4%,1.6% 50%);background:#160c08;transition:filter .25s}
+.q img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.q .calor{mix-blend-mode:screen;opacity:.18;animation:respira 5.2s ease-in-out infinite}
+.q1{left:25%;top:0}.q2{left:0;top:25%}.q3{right:0;top:25%}.q4{left:25%;bottom:0}
+.q2 .calor{animation-duration:6.4s;animation-delay:-2s}.q3 .calor{animation-duration:5.8s;animation-delay:-4s}
+.q:hover img,.q:focus-visible img{transform:scale(1.05)}
+.q:hover,.q:focus-visible{filter:brightness(1.16)}
+@keyframes respira{0%,100%{opacity:.08}45%{opacity:.62}70%{opacity:.34}}
+.parado .calor{animation-play-state:paused}
+.oque{position:relative;z-index:2;width:100%}
+.casa{font-family:var(--cartaz);color:var(--letras);font-size:23px;line-height:1.2}
+.onde{margin-top:4px;line-height:1.42}
+.estado{font-weight:700;margin-top:8px}
+.estado i{display:inline-block;width:11px;height:11px;transform:rotate(45deg);margin-right:11px;background:#e9546c}
+.estado.sim i{background:#7fe0a0}
+.topo .botao{margin-top:16px;width:100%;max-width:400px}
 
-  /* topo */
-  .hero{position:relative;color:var(--creme);background:var(--carvao);overflow:hidden}
-  .hero-img{position:absolute;inset:0;background:url(img/brasa.jpg) center 62%/cover no-repeat;opacity:.55}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,14,.35) 0%,rgba(20,17,14,.55) 45%,var(--carvao) 100%)}
-  .hero .wrap{position:relative;z-index:1;padding-top:88px;padding-bottom:64px}
-  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
-  .badge .stars{color:var(--brasa2);letter-spacing:1px}
-  .hero h1{font-size:clamp(52px,15vw,104px);margin:18px 0 6px}
-  .hero h1 em{font-style:normal;color:var(--brasa)}
-  .hero p.lead{font-size:clamp(17px,4.4vw,21px);max-width:520px;margin:12px 0 28px;color:#efe4d3}
-  .btns{display:flex;flex-wrap:wrap;gap:12px}
-  .btn{display:inline-flex;align-items:center;gap:9px;justify-content:center;padding:14px 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
-  .btn:active{transform:scale(.97)}
-  .btn svg{width:19px;height:19px}
-  .btn-brasa{background:var(--brasa);color:#fff;box-shadow:0 10px 30px -10px rgba(236,106,44,.8)}
-  .btn-ghost{border:1.5px solid rgba(255,255,255,.4);color:var(--creme)}
-  .btn-verde{background:var(--verde);color:#fff}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-  .chip{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);color:#e9dcc8}
+/* ---------- menu ---------- */
+.menu{padding:66px 0 74px}
+.intro{max-width:37em}
+.intro p{margin-top:14px}
+.duas{display:grid;gap:44px;margin-top:40px}
+.grupo{display:grid;grid-template-columns:minmax(0,1fr);padding-bottom:38px;scroll-margin-top:24px}
+.grupo:last-child{padding-bottom:0}
+.cab{display:flex;align-items:center;gap:14px;margin-left:-10px}
+.mini{flex:none;width:124px;height:124px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);object-fit:cover}
+.grupo h3{font-size:31px;line-height:1.1}
+.pratos{list-style:none;padding:0;margin-top:8px}
+.pratos li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:center;padding:13px 0;border-top:1px solid #cfd3cc}
+.pratos li:first-child{border-top:0}
+.pr{font-weight:600;line-height:1.3}
+.pr small{display:block;font-weight:400;font-size:16px;color:var(--cinza);margin-top:2px}
+.pr em{display:block;font-style:normal;font-weight:500;font-variant-numeric:tabular-nums;margin-top:2px}
+.conta{display:flex;align-items:center}
+.conta button{width:46px;height:46px;border:0;border-radius:3px;background:#e2e6df;color:var(--porta);font:600 25px/1 Asap,sans-serif;cursor:pointer;padding:0 0 3px;touch-action:manipulation}
+.conta button:hover{background:#d2d9cf}
+.conta output{width:34px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.conta .menos,.conta output{visibility:hidden}
+.tem .menos,.tem output{visibility:visible}
+.tem .mais{background:var(--porta);color:#fff}
+.beb{padding-top:22px;color:var(--cinza)}
+.talao{align-self:start;background:#fff;padding:30px 26px 40px;filter:drop-shadow(0 1px 0 #c9cdc5) drop-shadow(0 14px 22px rgba(20,40,30,.13));scroll-margin-top:20px;
+  --d:14px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--d) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--d) 100%}
+.sombra{align-self:start;filter:drop-shadow(0 1px 1px rgba(20,40,30,.22)) drop-shadow(0 12px 18px rgba(20,40,30,.14));scroll-margin-top:20px}
+.sombra .talao{filter:none}
+.talao h3{font:700 18px/1.3 Asap,sans-serif}
+.frase{font-family:var(--cartaz);font-size:27px;line-height:1.27;margin-top:12px;min-height:5.1em;margin-bottom:24px;text-wrap:pretty}
+.frase .vazio{color:#737a74}
+.talao .botao{width:100%}
+.talao .aviso{font-size:16px;color:var(--cinza);margin-top:12px;min-height:1.5em}
+.limpar{background:none;border:0;padding:0 2px;min-height:44px;font:500 16px Asap,sans-serif;color:var(--cinza);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.limpar[hidden]{display:none}
 
-  /* faixa */
-  .faixa{background:var(--brasa);color:#fff;overflow:hidden;white-space:nowrap;padding:12px 0}
-  .faixa div{display:inline-block;font-family:Anton,Impact,sans-serif;font-size:20px;letter-spacing:1px;text-transform:uppercase;animation:corre 28s linear infinite}
-  .faixa span{margin:0 18px;opacity:.85}
-  @keyframes corre{to{transform:translateX(-50%)}}
-  @media (prefers-reduced-motion:reduce){.faixa div{animation:none}}
+/* ---------- esplanada ---------- */
+.fora .dentro{padding-bottom:34px}
+.fora .txt{display:grid;gap:14px;margin-top:16px}
+.foto{height:clamp(370px,62vw,820px);background:#a9a49b;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:100% 45%}
 
-  section{padding:72px 0}
-  /* sobre */
-  .sobre{display:grid;gap:32px;align-items:center}
-  .sobre p{font-size:17px;color:#4a3f35}
-  .foto{border-radius:var(--raio);overflow:hidden;box-shadow:0 24px 50px -24px rgba(20,17,14,.55);aspect-ratio:4/5;background:#ddd}
-  .foto img{width:100%;height:100%;object-fit:cover}
-  .pontos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-  .ponto{background:#fff;border-radius:14px;padding:14px;border:1px solid #eadfce}
-  .ponto b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;color:var(--verde)}
-  .ponto small{color:var(--suave);font-size:13px}
+/* ---------- rua ---------- */
+.rua{background:var(--pedra);padding:64px 0 72px}
+.rua .dentro{display:grid;gap:60px}
+.rua h2+p{margin-top:14px;max-width:30em}
+.semana{border-collapse:collapse;width:100%;max-width:520px;margin-top:28px;table-layout:fixed}
+.semana th{font-weight:500;font-size:16px;padding:0 0 9px;text-align:center}
+.semana tbody th{display:block}
+.semana caption{text-align:left;font-weight:700;padding-bottom:16px}
+.semana td{padding:0;text-align:center}
+.semana td i{display:block;width:100%;aspect-ratio:1;clip-path:polygon(50% 4%,96% 50%,50% 96%,4% 50%);background:#3a3d3c}
+.semana .hoje{font-weight:700;color:var(--verm)}
+.semana td.hoje i{background:var(--verm)}
+abbr{text-decoration:none}
+.semana .t{text-align:left;font-size:16px;padding:14px 0 6px;font-weight:600}
+.morada{font-size:21px;font-weight:600;line-height:1.4;margin-top:16px}
+.mapa{margin-top:22px;height:330px;background:#c9c6be}
+.mapa iframe{width:100%;height:100%;border:0;display:block}
+.liga{display:inline-flex;align-items:center;min-height:48px;margin-top:8px;font-weight:600;text-underline-offset:4px}
 
-  /* menu */
-  .menu{background:var(--carvao);color:var(--creme);position:relative}
-  .menu::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 85% 0%,rgba(236,106,44,.22),transparent 70%),radial-gradient(500px 260px at 0% 100%,rgba(45,106,79,.25),transparent 70%);pointer-events:none}
-  .menu .wrap{position:relative}
-  .menu-head{display:flex;flex-direction:column;gap:10px;margin-bottom:34px}
-  .menu-head p{color:#cbbda9;margin:0;max-width:560px}
-  .grupos{display:grid;gap:22px}
-  .grupo{background:var(--carvao2);border:1px solid rgba(255,255,255,.07);border-radius:var(--raio);padding:22px}
-  .grupo h3{display:flex;align-items:center;gap:10px;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.6px;font-size:22px;margin:0 0 12px;color:var(--brasa2)}
-  .grupo h3 svg{width:26px;height:26px}
-  .item{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.12)}
-  .item:last-child{border-bottom:0}
-  .item .n{font-weight:600}
-  .item .d{display:block;font-size:13px;color:#a8998a;font-weight:400}
-  .item .l{flex:1;border-bottom:1px dotted rgba(255,255,255,.18);transform:translateY(-4px)}
-  .item .p{font-size:13px;font-weight:700;color:#f0c38e;white-space:nowrap}
-  .nota{margin-top:24px;font-size:14px;color:#b5a593;background:rgba(255,179,71,.08);border:1px dashed rgba(255,179,71,.4);border-radius:12px;padding:12px 14px}
-  .nota strong{color:var(--brasa2)}
+/* ---------- toldo ---------- */
+footer{background:var(--toldo);color:#fff;padding:46px 0 120px}
+footer .n{text-wrap:balance;font-family:var(--cartaz);font-size:clamp(27px,4vw,44px);line-height:1.15}
+footer .n a,footer .n span{display:block}
+footer .n a{text-decoration:none;font-variant-numeric:lining-nums;padding:6px 0}
+footer .m{color:#c3c7c4;font-size:16px;margin-top:22px}
+footer .m a{color:#fff}
+.barra{position:fixed;inset:auto 0 0;z-index:9;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--toldo);color:#fff;padding:9px 12px calc(9px + env(safe-area-inset-bottom)) 20px;transform:translateY(110%);transition:transform .28s;visibility:hidden}
+.barra.ve{transform:none;visibility:visible}
+.barra a:first-child{display:flex;align-items:center;min-height:48px;font-weight:600;font-size:16px;line-height:1.25;text-decoration:none}
+.barra .botao{min-height:48px;padding:0 18px;font-size:17px;white-space:nowrap}
 
-  /* esplanada */
-  .duo{display:grid;gap:28px;align-items:center}
-  .duo .foto{aspect-ratio:5/6}
-  .lista-check{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
-  .lista-check li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
-  .lista-check svg{flex:0 0 26px;width:26px;height:26px;color:var(--verde2)}
-
-  /* horário + mapa */
-  .visita{background:#efe5d4}
-  .vgrid{display:grid;gap:22px;margin-top:28px}
-  .cartao{background:#fff;border-radius:var(--raio);padding:24px;border:1px solid #e3d6c1}
-  .cartao h3{margin:0 0 14px;font-size:18px}
-  .horas{width:100%;border-collapse:collapse;font-size:15px}
-  .horas td{padding:9px 0;border-bottom:1px solid #f0e7d9}
-  .horas td:last-child{text-align:right;font-weight:600}
-  .horas tr.hoje td{color:var(--brasa);font-weight:700}
-  .aviso{font-size:13px;color:var(--suave);margin:12px 0 0}
-  .estado{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-bottom:12px}
-  .estado i{width:9px;height:9px;border-radius:50%;background:#aaa}
-  .estado.aberto i{background:#2fa36b;box-shadow:0 0 0 4px rgba(47,163,107,.2)}
-  .estado.fechado i{background:#c24b3a}
-  .mapa{border-radius:var(--raio);overflow:hidden;border:1px solid #e3d6c1;min-height:300px;background:#ddd}
-  .mapa iframe{width:100%;height:100%;min-height:300px;border:0;display:block}
-  .morada{font-size:16px;margin:0 0 4px;font-weight:600}
-
-  /* contactos */
-  .contactos{text-align:center}
-  .tel{display:inline-block;font-family:Anton,Impact,sans-serif;font-size:clamp(44px,13vw,76px);color:var(--verde);text-decoration:none;margin:14px 0 6px;letter-spacing:1px}
-  .contactos p{color:var(--suave);margin:0 auto 26px;max-width:460px}
-  .contactos .btns{justify-content:center}
-
-  footer{background:var(--carvao);color:#a2958a;text-align:center;font-size:14px;padding:30px 20px 100px}
-  footer a{color:var(--brasa2)}
-  footer .display{color:var(--creme);font-size:22px;margin-bottom:8px}
-
-  /* barra fixa telemóvel */
-  .barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;gap:10px}
-  .barra .btn{flex:1;padding:14px 10px;box-shadow:0 12px 30px -8px rgba(0,0,0,.5)}
-
-  @media (min-width:760px){
-    .nav-links{display:flex}
-    .hero .wrap{padding-top:140px;padding-bottom:110px}
-    .sobre{grid-template-columns:1.1fr .9fr;gap:56px}
-    .grupos{grid-template-columns:1fr 1fr}
-    .duo{grid-template-columns:.9fr 1.1fr;gap:56px}
-    .vgrid{grid-template-columns:.85fr 1.15fr}
-    .barra{display:none}
-    footer{padding-bottom:30px}
-  }
+@media (min-width:900px){
+  body{font-size:19px}
+  .topo .dentro{grid-template-columns:minmax(0,1fr) min(48vw,660px,100vh - 90px);grid-template-rows:1fr auto auto 1fr;column-gap:36px;justify-items:start;text-align:left;padding:46px 0 52px;min-height:min(100vh,860px)}
+  .nome{grid-area:2/1}
+  .nome{margin-top:-34px}.nome b{font-size:min(4.7vw,63px)}.nome span{font-size:min(3.45vw,46px);margin-top:8px}
+  .losango{grid-area:1/2/5/3;width:100%;margin:0;align-self:center}
+  .oque{grid-area:3/1;margin-top:30px}
+  .casa{font-size:29px}
+  .topo .botao{width:auto;margin-top:26px}
+  .menu{padding:104px 0 110px}
+  .duas{grid-template-columns:minmax(0,1fr) 392px;gap:84px;margin-top:60px}
+  .sombra{position:sticky;top:32px}
+  .talao{padding:36px 34px 48px}
+  .grupo{grid-template-columns:196px minmax(0,1fr);column-gap:34px;padding-bottom:58px}
+  .cab{display:contents}
+  .mini{max-width:none;width:216px;height:216px;margin-left:-20px;grid-row:1/3;align-self:start}
+  .grupo h3{grid-column:2;font-size:36px;padding-top:8px}
+  .pratos{grid-column:2}
+  .frase{font-size:30px}
+  .fora{position:relative}
+  .fora .dentro{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0;pointer-events:none}
+  .fora h2,.fora .txt{background:var(--papel);width:min(430px,36vw);pointer-events:auto}
+  .fora h2{font-size:clamp(33px,3.3vw,46px);padding:38px 36px 0}
+  .fora .txt{margin:0;padding:18px 36px 40px}
+  .foto{height:clamp(600px,56vw,900px)}
+  .foto img{object-position:100% 45%}
+  .rua{padding:100px 0 108px}
+  .rua .dentro{grid-template-columns:1fr 1fr;gap:84px}
+  .mapa{height:350px}
+  footer{padding:60px 0 56px}
+  footer .n{display:flex;justify-content:space-between;align-items:baseline;gap:30px;flex-wrap:wrap}
+  .barra{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.calor{animation:none!important;opacity:.3!important}.q img,.barra{transition:none}}
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <a class="logo" href="#topo" aria-label="Churrasqueira Sabor Lisboa">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c2 4 7 6 7 13a7 7 0 0 1-14 0c0-3 1.5-5 3-6 0 2 1 3.5 2.5 3.5C14 10 13 6 16 3z" fill="#ec6a2c"/><path d="M16 15c1 2 3 3 3 5.5a3 3 0 0 1-6 0c0-1.5 1-2.5 1.6-3 .2 1 .8 1.5 1.4 1.5-.4-1.5-.6-2.7 0-4z" fill="#ffb347"/><rect x="5" y="25" width="22" height="2.4" rx="1.2" fill="#f7f0e4"/></svg>
-      <span class="display">Sabor <span>Lisboa</span></span>
-    </a>
-    <div class="nav-links">
-      <a href="#menu">Menu</a>
-      <a href="#esplanada">Esplanada</a>
-      <a href="#visita">Horário &amp; morada</a>
-      <a href="#contactos">Contactos</a>
-    </div>
-    <a class="nav-call" href="tel:+351218475986">Ligar</a>
-  </div>
-</nav>
-
-<header class="hero" id="topo">
-  <div class="hero-img" role="img" aria-label="Frango e entremeada a assar sobre brasas de carvão"></div>
-  <div class="wrap">
-    <span class="badge"><span class="stars">★★★★★</span> 4,9 no Google · mais de 160 avaliações</span>
-    <h1>Frango no<br><em>carvão</em>,<br>como deve ser.</h1>
-    <p class="lead">Churrasqueira no Mercado de Arroios. Frango, entremeada e entrecosto grelhados na brasa — para comer na esplanada ou levar para casa.</p>
-    <div class="btns">
-      <a class="btn btn-brasa" href="tel:+351218475986">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-        Encomendar: 218 475 986
-      </a>
-      <a class="btn btn-ghost" href="#menu">Ver o menu</a>
-    </div>
-    <div class="chips">
-      <span class="chip">🔥 Grelhado no carvão</span>
-      <span class="chip">🥡 Take-away</span>
-      <span class="chip">☀️ Esplanada</span>
-      <span class="chip">💳 Aceita cartão</span>
+<header class="topo" id="topo">
+  <canvas id="fumo" aria-hidden="true"></canvas>
+  <div class="dentro">
+    <h1 class="nome"><b>Churrasqueira</b><span>Sabor Lisboa</span></h1>
+    <nav class="losango" aria-label="Partes do menu">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 .6 99.4 50 50 99.4 .6 50Z" fill="none" stroke="#f3d667" stroke-width=".42"/></svg>
+      <a class="q q1" href="#frango" aria-label="Frango"><img src="img/frango.webp" width="900" height="900" alt="Desenho de um frango aberto na grelha, visto de cima, com a brasa por baixo" fetchpriority="high"><img class="calor" src="img/frango-brasa.webp" alt=""></a>
+      <a class="q q2" href="#porco" aria-label="Porco"><img src="img/porco.webp" width="900" height="900" alt="Desenho de entrecosto, entremeada e salsichas na grelha"><img class="calor" src="img/porco-brasa.webp" alt=""></a>
+      <a class="q q3" href="#peixe" aria-label="Peixe"><img src="img/peixe.webp" width="900" height="900" alt="Desenho de uma dourada e de um robalo na grelha, com limão"><img class="calor" src="img/peixe-brasa.webp" alt=""></a>
+      <a class="q q4" href="#acompanhar" aria-label="Para acompanhar"><img src="img/batata.webp" width="900" height="900" alt="Desenho de batatas fritas em palitos"></a>
+    </nav>
+    <div class="oque">
+      <p class="casa">Restaurante e take-away</p>
+      <p class="onde">Rua Ângela Pinto 21,<br>no Mercado de Arroios, Lisboa</p>
+      <p class="estado" data-estado><i></i><span>Todos os dias, 11h às 15h e 18h às 22h</span></p>
+      <a class="botao" href="tel:+351218475986">Ligar 218 475 986</a>
     </div>
   </div>
 </header>
 
-<div class="faixa" aria-hidden="true">
-  <div><span>Frango no churrasco</span>✦<span>Entremeada</span>✦<span>Entrecosto</span>✦<span>Batata frita</span>✦<span>Mercado de Arroios</span>✦<span>Take-away</span>✦<span>Frango no churrasco</span>✦<span>Entremeada</span>✦<span>Entrecosto</span>✦<span>Batata frita</span>✦<span>Mercado de Arroios</span>✦<span>Take-away</span>✦</div>
-</div>
-
-<section>
-  <div class="wrap sobre">
-    <div>
-      <span class="kicker">A casa</span>
-      <h2 style="margin:10px 0 18px">Brasa a sério,<br>no coração de Arroios.</h2>
-      <p>Na Rua Ângela Pinto, encostada ao Mercado de Arroios, a Churrasqueira Sabor Lisboa faz aquilo que uma boa churrasqueira de bairro deve fazer: carvão bem aceso, frango no ponto e porções que chegam.</p>
-      <p>Quem passa sente o cheiro da brasa. Quem prova volta — e as avaliações dos clientes falam por si.</p>
-      <div class="pontos">
-        <div class="ponto"><b>4,9 ★</b><small>no Google, com mais de 160 avaliações</small></div>
-        <div class="ponto"><b>11h–22h</b><small>horário indicado online (a confirmar)</small></div>
-        <div class="ponto"><b>€10–15</b><small>por pessoa, em média</small></div>
-        <div class="ponto"><b>No local</b><small>ou para levar</small></div>
-      </div>
-    </div>
-    <div class="foto"><img src="img/brasa.jpg" alt="Frangos e entremeada na grelha sobre brasas" loading="lazy" width="710" height="843"></div>
-  </div>
-</section>
-
+<main>
 <section class="menu" id="menu">
-  <div class="wrap">
-    <div class="menu-head">
-      <span class="kicker">Da brasa para a mesa</span>
-      <h2>O menu</h2>
-      <p>Os clássicos da churrasqueira, tal como estão na lousa à porta. Ligue antes e leve já pronto.</p>
+  <div class="dentro">
+    <div class="intro">
+      <h2>Escolha aqui, encomende ao telefone</h2>
+      <p>Os preços são os da Uber Eats, vistos em dezembro de 2026. Ao balcão valem os do cavalete, que está à porta.</p>
     </div>
-    <div class="grupos">
-      <div class="grupo">
-        <h3><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20c-3-1-4-5-1-8 2-2 5-1 6 0 1-4 6-6 10-4s5 8 2 11c-2 2-5 3-8 3"/><path d="M9 20l-4 5M12 22l-2 5"/><path d="M5 25l-1.5 1M10 27l-1 2"/></svg>No churrasco</h3>
-        <div class="item"><span class="n">Frango inteiro no churrasco</span><span class="l"></span><span class="p">Preço exemplo</span></div>
-        <div class="item"><span class="n">Meio frango no churrasco</span><span class="l"></span><span class="p">Preço exemplo</span></div>
-        <div class="item"><span class="n">Entremeada no churrasco</span><span class="l"></span><span class="p">Preço exemplo</span></div>
-        <div class="item"><span class="n">Entrecosto no churrasco</span><span class="l"></span><span class="p">Preço exemplo</span></div>
-        <div class="item"><span class="n">Salsicha no churrasco</span><span class="l"></span><span class="p">Preço exemplo</span></div>
-      </div>
-      <div class="grupo">
-        <h3><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14h22l-2 10a3 3 0 0 1-3 2H10a3 3 0 0 1-3-2z"/><path d="M11 14V6M15 14V4M19 14V6M23 14V8"/></svg>Acompanhamentos</h3>
-        <div class="item"><span class="n">Batata frita</span><span class="l"></span><span class="p">Preço exemplo</span></div>
-        <div class="item"><span class="n">Arroz <span class="d">dose</span></span><span class="l"></span><span class="p">Preço exemplo</span></div>
-        <div class="item"><span class="n">Salada mista <span class="d">alface, tomate, pepino e cebola</span></span><span class="l"></span><span class="p">Preço exemplo</span></div>      </div>
-    </div>
-    <p class="nota"><strong>Demonstração:</strong> os pratos vêm da lousa da churrasqueira; os preços aparecem como “Preço exemplo” e seriam preenchidos com os valores reais.</p>
-  </div>
-</section>
-
-<section id="esplanada">
-  <div class="wrap duo">
-    <div class="foto"><img src="img/esplanada.jpg" alt="Esplanada da Churrasqueira Sabor Lisboa junto ao Mercado de Arroios" loading="lazy" width="683" height="816"></div>
-    <div>
-      <span class="kicker">Comer cá ou levar</span>
-      <h2 style="margin:10px 0 14px">Esplanada na calçada.<br>Ou frango a caminho de casa.</h2>
-      <p style="font-size:17px;color:#4a3f35;margin:0">Sente-se cá fora, à porta do mercado, ou ligue a encomendar e passe só para levantar.</p>
-      <ul class="lista-check">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span><strong>Comer no local</strong> — mesas dentro e esplanada ao ar livre</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span><strong>Take-away</strong> — encomende pelo 218 475 986</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span><strong>Entrega ao domicílio</strong> — também na Uber Eats</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span><strong>Pagamento com cartão</strong> — débito e crédito</span></li>
-      </ul>
-      <div class="btns" style="margin-top:26px">
-        <a class="btn btn-verde" href="https://www.ubereats.com/pt/store/churrasqueira-sabor-lisboa/EEqUkretQTu1EmCt-u0_JQ" target="_blank" rel="noopener">Pedir na Uber Eats</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="visita" id="visita">
-  <div class="wrap">
-    <span class="kicker">Venha à brasa</span>
-    <h2 style="margin-top:10px">Horário &amp; morada</h2>
-    <div class="vgrid">
-      <div class="cartao">
-        <div class="estado" id="estado"><i></i><span>Horário</span></div>
-        <table class="horas" id="horas">
-          <tr data-d="1"><td>Segunda</td><td>11:00 – 22:00</td></tr>
-          <tr data-d="2"><td>Terça</td><td>11:00 – 22:00</td></tr>
-          <tr data-d="3"><td>Quarta</td><td>11:00 – 22:00</td></tr>
-          <tr data-d="4"><td>Quinta</td><td>11:00 – 22:00</td></tr>
-          <tr data-d="5"><td>Sexta</td><td>11:00 – 22:00</td></tr>
-          <tr data-d="6"><td>Sábado</td><td>11:00 – 22:00</td></tr>
-          <tr data-d="0"><td>Domingo</td><td>11:00 – 22:00</td></tr>
-        </table>
-        <p class="aviso">Horário indicado em diretórios online — a confirmar com a churrasqueira.</p>
-        <hr style="border:0;border-top:1px solid #f0e7d9;margin:18px 0">
-        <p class="morada">Rua Ângela Pinto 21</p>
-        <p style="margin:0;color:var(--suave)">Mercado de Arroios · 1900-067 Lisboa</p>
-        <div class="btns" style="margin-top:16px">
-          <a class="btn btn-verde" href="https://www.google.com/maps/search/?api=1&query=Churrasqueira+Sabor+Lisboa+Rua+%C3%82ngela+Pinto+21+Lisboa" target="_blank" rel="noopener">Abrir no mapa</a>
+    <div class="duas">
+      <div id="lista"></div>
+      <aside class="sombra" id="pedido" aria-label="O seu pedido">
+        <div class="talao">
+          <h3>Quando atenderem, diga assim:</h3>
+          <p class="frase" id="frase" aria-live="polite"></p>
+          <a class="botao" href="tel:+351218475986">Ligar 218 475 986</a>
+          <p class="aviso" id="aviso"></p>
+          <button class="limpar" id="limpar" hidden>Começar de novo</button>
         </div>
-      </div>
-      <div class="mapa">
-        <iframe loading="lazy" title="Mapa da Churrasqueira Sabor Lisboa" src="https://www.google.com/maps?q=Rua+%C3%82ngela+Pinto+21,+1900-067+Lisboa&output=embed"></iframe>
-      </div>
+      </aside>
     </div>
   </div>
 </section>
 
-<section class="contactos" id="contactos">
-  <div class="wrap">
-    <span class="kicker">Encomendas &amp; contactos</span>
-    <h2 style="margin-top:10px">Ligue e leve já pronto</h2>
-    <a class="tel" href="tel:+351218475986">218 475 986</a>
-    <p>Encomende por telefone e passe pela Rua Ângela Pinto para levantar — o frango sai da brasa à hora certa.</p>
-    <div class="btns">
-      <a class="btn btn-brasa" href="tel:+351218475986">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-        Ligar agora
-      </a>
-      <a class="btn btn-verde" href="https://www.ubereats.com/pt/store/churrasqueira-sabor-lisboa/EEqUkretQTu1EmCt-u0_JQ" target="_blank" rel="noopener">Uber Eats</a>
+<section class="fora" id="esplanada">
+  <div class="dentro">
+    <h2>Coma cá fora, na calçada, ou leve para casa</h2>
+    <div class="txt">
+      <p>As mesas da esplanada estão encostadas à parede do mercado, debaixo do toldo. Também há lugares lá dentro. Aceitam&nbsp;cartão.</p>
+      <p>No Google, 212 pessoas deram-lhe em média 4,9 em 5 (dezembro de 2026).</p>
+      <p>Se não puder passar por cá, <a href="https://www.ubereats.com/pt/store/churrasqueira-sabor-lisboa/EEqUkretQTu1EmCt-u0_JQ" target="_blank" rel="noopener">peça na Uber&nbsp;Eats</a>.</p>
+    </div>
+  </div>
+  <div class="foto"><img src="img/esplanada.webp" width="1700" height="1060" loading="lazy" alt="Desenho de uma mesa da esplanada na calçada, com duas cadeiras de palhinha, uma travessa de frango com batatas e dois copos de cerveja"></div>
+</section>
+
+<section class="rua" id="horario">
+  <div class="dentro">
+    <div>
+      <h2>Fecha às três, volta a abrir às seis</h2>
+      <p>O horário é igual todos os dias, domingo incluído. Em dia de feriado, ligue antes.</p>
+      <table class="semana" id="semana">
+        <thead><tr><th scope="col"><abbr title="Segunda">Seg</abbr></th><th scope="col"><abbr title="Terça">Ter</abbr></th><th scope="col"><abbr title="Quarta">Qua</abbr></th><th scope="col"><abbr title="Quinta">Qui</abbr></th><th scope="col"><abbr title="Sexta">Sex</abbr></th><th scope="col"><abbr title="Sábado">Sáb</abbr></th><th scope="col"><abbr title="Domingo">Dom</abbr></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div>
+      <h2>No Mercado de Arroios</h2>
+      <p class="morada">Rua Ângela Pinto 21<br>1900-067 Lisboa</p>
+      <div class="mapa"><iframe loading="lazy" title="Mapa: Rua Ângela Pinto 21, Lisboa" src="https://www.google.com/maps?q=Churrasqueira+Sabor+Lisboa,+Rua+%C3%82ngela+Pinto+21,+1900-067+Lisboa&output=embed"></iframe></div>
+      <a class="liga" href="https://www.google.com/maps/dir/?api=1&destination=Churrasqueira+Sabor+Lisboa,+Rua+%C3%82ngela+Pinto+21,+Lisboa" target="_blank" rel="noopener">Como chegar</a>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
-  <div class="display">Churrasqueira Sabor Lisboa</div>
-  <p style="margin:0 0 14px">Rua Ângela Pinto 21 · Mercado de Arroios · Lisboa · 218 475 986</p>
-  <p style="margin:0">Demonstração criada pela Brothers Code · <a href="https://brotherscode.pro">brotherscode.pro</a></p>
+  <div class="dentro">
+    <p class="n"><span>Churrasqueira Sabor Lisboa</span> <a href="tel:+351218475986">218 475 986</a></p>
+    <p class="m">Demonstração criada pela Brothers Code · <a href="https://brotherscode.pro">brotherscode.pro</a></p>
+  </div>
 </footer>
 
-<div class="barra">
-  <a class="btn btn-brasa" href="tel:+351218475986">Ligar</a>
-  <a class="btn btn-verde" href="#visita">Como chegar</a>
-</div>
+<div class="barra" id="barra"><a href="#menu" id="resumo">Montar o pedido</a><a class="botao" href="tel:+351218475986">Ligar 218 475 986</a></div>
 
 <script>
-  (function(){
-    var agora=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Lisbon'}));
-    var d=agora.getDay(), m=agora.getHours()*60+agora.getMinutes();
-    var linha=document.querySelector('#horas tr[data-d="'+d+'"]');
-    if(linha) linha.className='hoje';
-    var aberto=m>=660 && m<1320;
-    var el=document.getElementById('estado');
-    el.className='estado '+(aberto?'aberto':'fechado');
-    el.querySelector('span').textContent=aberto?'Aberto agora':'Fechado agora';
-  })();
+(function(){
+  var $=function(s,e){return (e||document).querySelector(s)};
+  /* ---- menu: [nome, nota, preço, um, vários, género] ---- */
+  var M=[
+   ['frango','Frango','frango',[
+     ['Frango inteiro','',"12,75 €",'um frango inteiro','frangos inteiros','m'],
+     ['Meio frango','','Preço no cavalete','meio frango','meios frangos','m'],
+     ['Prato de frango inteiro','com arroz, batata frita ou salada',"20,75 €",'um prato de frango inteiro','pratos de frango inteiro','m'],
+     ['Prato de meio frango','com dois acompanhamentos à escolha',"13,50 €",'um prato de meio frango','pratos de meio frango','m']]],
+   ['porco','Porco','porco',[
+     ['Entremeada','uma dose, em fatias',"11,50 €",'uma dose de entremeada','doses de entremeada','f'],
+     ['Entrecosto','uma dose',"12,95 €",'uma dose de entrecosto','doses de entrecosto','f'],
+     ['Salsicha','à unidade',"3,15 €",'uma salsicha','salsichas','f']]],
+   ['peixe','Peixe','peixe',[
+     ['Dourada grelhada','',"15,95 €",'uma dourada grelhada','douradas grelhadas','f'],
+     ['Robalo grelhado','',"15,95 €",'um robalo grelhado','robalos grelhados','m']]],
+   ['acompanhar','Para acompanhar','batata',[
+     ['Batata frita','uma dose, em palitos',"4,95 €",'uma dose de batata frita','doses de batata frita','f'],
+     ['Arroz','uma dose',"3,50 €",'uma dose de arroz','doses de arroz','f'],
+     ['Salada','',"5,95 €",'uma salada','saladas','f'],
+     ['Batata Ti-Ti','pacote de 110 g',"2,95 €",'um pacote de batata Ti-Ti','pacotes de batata Ti-Ti','m']]]
+  ];
+  var nm={m:['','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez'],f:['','uma','duas','três','quatro','cinco','seis','sete','oito','nove','dez']};
+  var itens=[],L=$('#lista');
+  M.forEach(function(g){
+    var s=document.createElement('section');s.className='grupo';s.id=g[0];
+    s.innerHTML='<div class="cab"><img class="mini" src="img/'+g[2]+'.webp" alt="" width="216" height="216" loading="lazy"><h3>'+g[1]+'</h3></div><ul class="pratos"></ul>';
+    g[3].forEach(function(p){
+      var li=document.createElement('li'),o={p:p,n:0,li:li};itens.push(o);
+      li.innerHTML='<div class="pr">'+p[0]+(p[1]?'<small>'+p[1]+'</small>':'')+'<em>'+p[2]+'</em></div><div class="conta"><button class="menos" aria-label="Tirar '+p[0]+'">−</button><output>0</output><button class="mais" aria-label="Juntar '+p[0]+'">+</button></div>';
+      $('.mais',li).onclick=function(){if(o.n<10){o.n++;pinta()}};
+      $('.menos',li).onclick=function(){if(o.n){o.n--;pinta();if(!o.n)$('.mais',li).focus({preventScroll:true})}};
+      s.lastChild.appendChild(li);
+    });
+    if(g[0]==='acompanhar'){var b=document.createElement('p');b.className='beb pratos';b.textContent='Para beber, há cervejas e vinho tinto, branco e verde.';s.appendChild(b)}
+    L.appendChild(s);
+  });
+  function agora(){var d=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Lisbon'}));return{d:d.getDay(),h:d.getHours()+d.getMinutes()/60}}
+  function pinta(){
+    var h=agora().h,ola=h<12?'Bom dia':h<20?'Boa tarde':'Boa noite',q=[],t=0;
+    itens.forEach(function(o){
+      o.li.className=o.n?'tem':'';$('output',o.li).textContent=o.n;t+=o.n;
+      if(o.n)q.push(o.n===1?o.p[3]:nm[o.p[5]][o.n]+' '+o.p[4]);
+    });
+    var f=$('#frase');
+    if(q.length)f.textContent='«'+ola+'. Queria '+(q.length>1?q.slice(0,-1).join(', ')+' e '+q[q.length-1]:q[0])+', para levar.»';
+    else f.innerHTML='«'+ola+'. Queria… <span class="vazio">toque no + do que lhe apetecer e a frase escreve-se sozinha</span>»';
+    $('#limpar').hidden=!t;
+    var v=$('#resumo');v.textContent=t?'Ver o pedido ('+t+')':'Montar o pedido';v.href=t?'#pedido':'#menu';
+  }
+  $('#limpar').onclick=function(){itens.forEach(function(o){o.n=0});pinta()};
+
+  /* ---- horário ---- */
+  var tb=$('#semana tbody'),di=(agora().d+6)%7;
+  [['Almoço, das 11h às 15h','11h às 15h'],['Jantar, das 18h às 22h','18h às 22h']].forEach(function(r){
+    var a=tb.insertRow(),c=a.insertCell();c.colSpan=7;c.className='t';c.textContent=r[0];
+    var b=tb.insertRow();for(var i=0;i<7;i++){var x=b.insertCell();x.innerHTML='<i role="img" aria-label="Aberto das '+r[1]+'"></i>';if(i===di)x.className='hoje'}
+  });
+  $('#semana thead').rows[0].cells[di].className='hoje';
+  function estado(){
+    var h=agora().h,s,a=(h>=11&&h<15)||(h>=18&&h<22);
+    if(a)s='Aberto agora, até às '+(h<15?'15h':'22h');
+    else s=h<11?'Fechado. Abre hoje às 11h':h<18?'Fechado. Volta a abrir às 18h':'Fechado. Abre amanhã às 11h';
+    var e=$('[data-estado]');e.className='estado'+(a?' sim':'');$('span',e).textContent=s;
+    $('#aviso').textContent=a?'':s.replace('Fechado.','Agora está fechado.')+'.';
+  }
+  estado();pinta();setInterval(estado,60000);
+
+  /* ---- barra do telemóvel ---- */
+  var topo=$('#topo'),visto=true,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  new IntersectionObserver(function(e){visto=e[0].isIntersecting;$('#barra').classList.toggle('ve',!visto);topo.classList.toggle('parado',!visto);if(visto)anda()}).observe(topo);
+
+  /* ---- fumo e faúlhas ---- */
+  var c=$('#fumo'),x=c.getContext('2d'),W,H,cx,cy,R,P=[],F=[],vivo=false,ult=0;
+  var bafo=document.createElement('canvas');bafo.width=bafo.height=128;
+  (function(){var g=bafo.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(236,240,232,.55)');r.addColorStop(.45,'rgba(236,240,232,.2)');r.addColorStop(1,'rgba(236,240,232,0)');g.fillStyle=r;g.fillRect(0,0,128,128)})();
+  function mede(){
+    var a=topo.getBoundingClientRect(),b=$('.losango').getBoundingClientRect(),k=Math.min(devicePixelRatio||1,1.5);
+    W=a.width;H=a.height;c.width=W*k;c.height=H*k;x.setTransform(k,0,0,k,0,0);cx=b.left-a.left+b.width/2;cy=b.top-a.top+b.height/2;R=b.width/2;
+  }
+  function sopro(p,v){p.v=v||0;var s=Math.random()*2-1;p.x=cx+s*R*.62;p.y=cy-(1-Math.abs(s)*.62)*R*Math.random()*.8+R*.1;p.r=R*(.15+Math.random()*.14);p.w=Math.random()*6.3;p.t=7+Math.random()*5;p.k=.05+Math.random()*.075;return p}
+  function faulha(p,v){p.v=v||0;var s=Math.random()*2-1;p.x=cx+s*R*.7;p.y=cy-(1-Math.abs(s))*R*.5;p.t=2.2+Math.random()*2.4;p.w=Math.random()*6.3;p.d=Math.random()*4;return p}
+  function quadro(dt){
+    x.clearRect(0,0,W,H);
+    P.forEach(function(p){
+      p.v+=dt/p.t;if(p.v>=1)sopro(p);
+      var e=p.v,y=p.y-e*R*.95,q=p.x+Math.sin(p.w+e*3.4)*R*.07*(1+e*2),r=p.r*(1+e*2.6);
+      x.globalAlpha=Math.sin(Math.PI*Math.pow(e,.7))*p.k;x.drawImage(bafo,q-r,y-r*1.25,r*2,r*2.5);
+    });
+    F.forEach(function(p){
+      if(p.d>0){p.d-=dt;return}
+      p.v+=dt/p.t;if(p.v>=1){faulha(p);return}
+      var y=p.y-p.v*R*.85,q=p.x+Math.sin(p.w+p.v*7)*R*.05;
+      x.globalAlpha=Math.sin(Math.PI*p.v)*.9;x.fillStyle=p.v<.5?'#ffb347':'#f0692a';x.beginPath();x.arc(q,y,1.5-p.v*.6,0,6.3);x.fill();
+    });
+    x.globalAlpha=1;
+  }
+  function volta(t){if(!visto||document.hidden){vivo=false;return}requestAnimationFrame(volta);if(t-ult<30)return;var dt=Math.min(.06,(t-ult)/1000);ult=t;quadro(dt)}
+  function anda(){if(quieto||vivo)return;vivo=true;requestAnimationFrame(volta)}
+  function comeca(){mede();if(!P.length){for(var i=0;i<42;i++)P.push(sopro({},Math.random()));for(i=0;i<7;i++)F.push(faulha({},0))}if(!quieto)anda()}
+  document.fonts&&document.fonts.ready?document.fonts.ready.then(comeca):comeca();
+  addEventListener('resize',mede);document.addEventListener('visibilitychange',function(){if(!document.hidden&&visto)anda()});
+})();
 </script>
 </body>
 </html>
