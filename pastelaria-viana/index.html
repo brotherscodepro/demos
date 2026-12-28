@@ -7,11 +7,21 @@
 <meta name="robots" content="noindex">
 <title>Viana e Vianinha · Pastelaria e padaria em Massamá</title>
 <meta name="description" content="Pastelaria e padaria em Massamá, com fabrico próprio desde 1988. Duas casas: a Viana, na Avenida Azedo Gneco, e a Vianinha, na Avenida Américo Ferrer Lopes.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:url" content="https://brotherscodepro.github.io/demos/pastelaria-viana/">
+<meta property="og:title" content="Viana e Vianinha · Pastelaria e padaria em Massamá">
+<meta property="og:description" content="Demonstração de site criada pela Brothers Code.">
+<meta property="og:image" content="https://brotherscodepro.github.io/demos/pastelaria-viana/img/partilha.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Os letreiros da Viana e da Vianinha, com um pastel de nata à frente de cada um.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14300f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Leckerli+One&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/topo-tel.webp" media="(max-width:760px)">
+<link rel="preload" as="image" href="img/topo-tel-2.webp" media="(max-width:760px)">
 <link rel="preload" as="image" href="img/topo-pc.webp" media="(min-width:761px)">
 <style>
 :root{--papel:#f7ead4;--pedra:#f0ede8;--castanho:#3f1d10;--castanho2:#6b4532;--creme:#f3bc42;--sebe:#17320f;--ardosia:#1f3a56;--letra:#f6e6c6;
@@ -162,6 +172,7 @@ footer p{font-size:16px}
   .casa.v{grid-template-columns:1fr;grid-template-rows:none;align-content:start}.casa.v iframe{grid-column:1;grid-row:auto;height:300px;min-height:0}
   .duas{grid-template-columns:1.2fr 1fr}
 }
+@media(max-width:350px){.fila{overflow-x:clip}.op:not(.onde){gap:6px}.op:not(.onde) span{font-size:15px;padding-inline:5px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -171,7 +182,7 @@ footer p{font-size:16px}
     <div class="quadro" id="quadro">
       <picture>
         <source media="(min-width:761px)" srcset="img/topo-pc.webp" width="2280" height="855">
-        <img src="img/topo-tel.webp" width="1080" height="1080" alt="Dois letreiros lado a lado: Viana, em letras brancas sobre uma sebe verde, com um pastel de nata grande à frente; e Vianinha, em letras creme sobre azul-ardósia, com uma nata mini.">
+        <img src="img/topo-tel-2.webp" width="1080" height="1080" alt="Dois letreiros lado a lado: Viana, em letras brancas sobre uma sebe verde, com um pastel de nata grande à frente; e Vianinha, em letras creme sobre azul-ardósia, com uma nata mini.">
       </picture>
       <canvas id="ar" aria-hidden="true"></canvas>
     </div>
@@ -224,7 +235,7 @@ footer p{font-size:16px}
         </div></fieldset>
       <div id="cOutra" hidden><label class="rot" for="outra">O quê?</label><input type="text" id="outra" maxlength="80" placeholder="Por exemplo, pão para uma festa"></div>
       <div><div class="pess"><label class="rot" for="n">Para quantas pessoas?</label><output id="nv" for="n">12</output></div><input type="range" id="n" min="6" max="50" value="12"></div>
-      <div id="cFrase"><label class="rot" for="frase">O que escrevemos no bolo?</label><input type="text" id="frase" maxlength="24" placeholder="Parabéns!" autocomplete="off"></div>
+      <div id="cFrase"><label class="rot" for="frase">O que escrevemos no bolo?</label><input type="text" id="frase" maxlength="40" placeholder="Parabéns!" autocomplete="off"></div>
       <div><label class="rot" for="dia">Para que dia?</label><input type="date" id="dia"></div>
       <fieldset><legend>Onde o vem buscar?</legend>
         <div class="op onde">
@@ -301,10 +312,14 @@ const val=k=>f.elements[k].value;
 const qual=p=>p<10?8:p<16?12:p<25?20:p<35?30:40;
 function escreve(){ // frase no tampo do bolo
   const t=(frase.value.trim()||'Parabéns!'),k=qual(+n.value),W=$('#palco').clientWidth;
-  let l=[t];if(t.length>10&&t.includes(' ')){const m=t.length/2,i=[...t].map((c,i)=>c===' '?i:-1).filter(i=>i>=0).sort((a,b)=>Math.abs(a-m)-Math.abs(b-m))[0];l=[t.slice(0,i),t.slice(i+1)]}
-  nb.replaceChildren(...l.flatMap((s,i)=>i?[document.createElement('br'),s]:[s]));
   nb.style.top=TOPO[k]+'%';nb.style.fontSize='100px';
-  const w=nb.offsetWidth/100,fs=Math.min(TAMPO[k]*W/w,TAMPO[k]*W*(l.length>1?.26:.34));nb.style.fontSize=fs+'px'}
+  const p=t.split(/\s+/),T=TAMPO[k]*W,mostra=l=>nb.replaceChildren(...l.flatMap((s,i)=>i?[document.createElement('br'),s]:[s]));
+  let melhor=[0];for(let n=t.length>10?Math.min(2,p.length):1;n<=(t.length>24?Math.min(3,p.length):t.length>10?Math.min(2,p.length):1);n++){
+    const l=linhas(p,n);mostra(l);const fs=Math.min(T/(nb.offsetWidth/100),T*[.34,.26,.19][n-1]);if(fs>melhor[0])melhor=[fs,l]}
+  mostra(melhor[1]);nb.style.fontSize=melhor[0]+'px'}
+function linhas(p,n){ // reparte as palavras por n linhas, o mais iguais possível
+  if(n===1)return[p.join(' ')];let m=null;
+  for(let i=1;i<=p.length-n+1;i++){const l=[p.slice(0,i).join(' '),...linhas(p.slice(i),n-1)],c=Math.max(...l.map(s=>s.length));if(!m||c<m[0])m=[c,l]}return m[1]}
 let quantas=0;
 function poeMinis(q){ // uma nata por pessoa, em filas
   if(q===quantas)return;const c=Math.ceil(Math.sqrt(q*1.3)),r=Math.ceil(q/c),w=Math.min(30,122/(c+.5));
