@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<!-- Ideia: Viana e Vianinha, a nata e a natinha. São duas casas, uma com o nome da outra em pequenino, e tudo na página joga com o tamanho: dois letreiros com duas natas à frente, o que se faz posto em fila do maior para o mais pequeno, e um bolo que cresce com o número de pessoas. -->
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Viana e Vianinha · Pastelaria e padaria em Massamá</title>
+<meta name="description" content="Pastelaria e padaria em Massamá, com fabrico próprio desde 1988. Duas casas: a Viana, na Avenida Azedo Gneco, e a Vianinha, na Avenida Américo Ferrer Lopes.">
+<meta name="theme-color" content="#14300f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Leckerli+One&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/topo-tel.webp" media="(max-width:760px)">
+<link rel="preload" as="image" href="img/topo-pc.webp" media="(min-width:761px)">
+<style>
+:root{--papel:#f7ead4;--pedra:#f0ede8;--castanho:#3f1d10;--castanho2:#6b4532;--creme:#f3bc42;--sebe:#17320f;--ardosia:#1f3a56;--letra:#f6e6c6;
+  --script:"Leckerli One",cursive;--lado:clamp(22px,6.2vw,104px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--castanho);font:400 18px/1.55 Cabin,system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+h1,h2,h3,p,ul,dl,dd,fieldset{margin:0;padding:0;border:0}
+h2,h3{font-family:var(--script);font-weight:400;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(38px,5vw,68px)}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid #1f3a56;outline-offset:3px;border-radius:3px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;background:var(--castanho);color:#fff6e6;font:700 18px/1.2 Cabin,sans-serif;text-decoration:none;border:0;border-radius:5px;cursor:pointer;transition:background .2s}
+.bt:hover{background:#5b2c19}
+
+/* topo */
+.topo{background:var(--pedra)}
+.cena{position:relative;overflow:hidden;aspect-ratio:1/.84}
+.cena::after{content:"";position:absolute;left:0;right:0;bottom:0;height:13%;background:linear-gradient(rgba(240,237,232,0),#f0ede8);pointer-events:none}
+.quadro{position:absolute;left:0;right:0;top:-8.5%;}
+.quadro img{width:100%}
+.quadro canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.canela{position:absolute;z-index:1;right:4.5%;bottom:3%;min-height:44px;padding:0 4px;background:none;border:0;color:var(--castanho);font:600 17px/1 Cabin,sans-serif;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px;cursor:pointer}
+.info{padding:14px var(--lado) 34px;display:grid;gap:18px}
+.info h1{font:700 23px/1.2 Cabin,sans-serif;text-wrap:balance}
+.info h1+p{margin-top:2px}
+.casas-topo{list-style:none;display:grid;gap:10px}
+.casas-topo a{text-decoration:none;display:block}
+.casas-topo b{font:400 25px/1.1 var(--script);display:block}
+.casas-topo li:nth-child(2) b{font-size:21px}
+.estado{font-weight:700}
+.estado::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;margin-right:.45em;background:#a33a22}
+.estado.aberto::before{background:#3d8a2c}
+.estado.sem::before{display:none}
+.casa .estado::before{background:#ea8a68}.casa .estado.aberto::before{background:#9fd672}
+.accoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.accoes .bt{flex:1 1 100%}
+.liga{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+
+/* fila do maior para o mais pequeno */
+.fila{padding:clamp(64px,8vw,120px) var(--lado) clamp(56px,7vw,110px)}
+.fila h2{max-width:13ch}
+.p3,.p4{grid-template-columns:1fr 46%;align-items:center;gap:8px}.p3 img,.p4 img{grid-column:2;grid-row:1;max-width:none}
+.peca.p4{margin-top:22px;grid-template-columns:1fr 38%}
+.linha{display:grid;margin-top:26px}
+.peca{display:grid}
+.peca h3{font-size:34px}
+.peca p{max-width:34ch}
+.peca img{justify-self:center}
+.peca+.peca{margin-top:34px}
+.p1 img{width:112%;max-width:none;margin:0 -6%}
+.p2 img{width:92%}.p3 img{width:114%;margin-left:-3%}.p4 img{width:118%;margin-left:-8%}
+
+/* encomenda */
+.enc{background:var(--creme);padding:clamp(60px,7vw,110px) var(--lado)}
+.enc-g{display:grid;gap:10px}
+.mesa{position:relative;margin:4px -10px 0}
+.palco{position:relative;aspect-ratio:1200/820}
+.palco>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s}
+.palco>img.on{opacity:1}
+.frase{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%) scaleY(.62);font-family:var(--script);color:#5a2412;line-height:1.02;text-align:center;white-space:nowrap;transition:opacity .3s;pointer-events:none}
+.minis{position:absolute;inset:0;opacity:0;transition:opacity .45s;pointer-events:none}
+.minis.on{opacity:1}
+.minis img{position:absolute;animation:cai .35s ease-out}
+@keyframes cai{from{transform:translateY(-14px);opacity:0}}
+.conta{font-weight:600;text-align:center;min-height:1.6em}
+form{display:grid;gap:26px;margin-top:14px}
+legend,.rot{font-weight:700;display:block;margin-bottom:8px;padding:0}
+.op{display:flex;flex-wrap:wrap;gap:8px}
+.op label{position:relative;flex:1 1 auto}
+.op:not(.onde){flex-wrap:nowrap}
+.op input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.op span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:50px;padding:8px clamp(8px,2.4vw,16px);white-space:nowrap;font-size:17px;border:2px solid var(--castanho);border-radius:5px;font-weight:600;line-height:1.2;text-align:center;transition:background .2s,color .2s}
+.op input:checked+span{background:var(--castanho);color:#fff6e6}
+.op input:focus-visible+span{outline:3px solid #1f3a56;outline-offset:3px}
+.onde span{font:400 25px/1 var(--script);min-height:66px;border-color:transparent}
+.onde label:nth-child(1){flex:1.5}.onde label:nth-child(2){flex:1}
+.onde label:nth-child(2) span{font-size:20px}
+.onde input+span{background:rgba(63,29,16,.12)}
+.onde .v input:checked+span{background:var(--sebe);color:#fff}
+.onde .w input:checked+span{background:var(--ardosia);color:var(--letra)}
+input[type=text],input[type=date]{width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--castanho);border-radius:5px;background:#fff8e8;color:var(--castanho);font:400 18px Cabin,sans-serif;-webkit-appearance:none;appearance:none}
+input::placeholder{color:#7b5a48;opacity:1}
+.pess{display:flex;align-items:baseline;justify-content:space-between}
+.pess output{font:400 34px/1 var(--script)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--castanho);border-radius:2px}
+input[type=range]::-moz-range-track{height:4px;background:var(--castanho);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-14px;border-radius:50%;background:#fff8e8;border:4px solid var(--castanho)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff8e8;border:4px solid var(--castanho)}
+.msg{border-top:2px solid var(--castanho);padding-top:18px}
+.msg p{font-size:19px;overflow-wrap:anywhere}
+.msg .bt{width:100%;margin:18px 0 10px}
+.msg small{font-size:16px;line-height:1.45;display:block}
+[hidden]{display:none!important}
+
+/* as duas casas */
+.duas{display:grid}
+.casa{padding:clamp(52px,6vw,92px) var(--lado);display:grid;gap:24px;align-content:start}
+.casa.v{background:var(--sebe);color:#f3f4ea}
+.casa.w{background:var(--ardosia);color:#f1ebdc}
+.casa h2{font-size:clamp(64px,8.6vw,128px)}
+.casa.w h2{font-size:clamp(46px,5.4vw,80px);color:var(--letra)}
+.casa address{font-style:normal;font-size:20px;line-height:1.45}
+.casa iframe{display:block;width:100%;height:300px;border:0;background:#dfe3df}
+.casa .nota{font-size:16px;line-height:1.45;max-width:46ch}
+.casa :focus-visible{outline-color:#fff}
+.hor{border-collapse:collapse;width:100%;max-width:430px}
+.hor th{font-weight:400;text-align:left}
+.hor td{text-align:right;font-variant-numeric:tabular-nums}
+.hor th,.hor td{padding:7px 12px}
+.hor tr.hoje{background:#e6cf96;color:#1d2a12}
+.hor tr.hoje th,.hor tr.hoje td{font-weight:700}
+.ligs{display:flex;flex-wrap:wrap;gap:0 26px}
+
+footer{background:var(--castanho);color:#f6e6d2;padding:44px var(--lado) 50px;display:grid;gap:14px}
+footer b{font:400 30px/1.1 var(--script)}
+footer p{font-size:16px}
+
+@media(min-width:761px){
+  .cena{aspect-ratio:auto}.cena::after{height:7%}.quadro{position:relative;top:0}
+  .canela{right:23%;bottom:7%}
+  .info{grid-template-columns:1.15fr 1.05fr 1.05fr auto;gap:28px clamp(24px,3vw,56px);align-items:start;padding-top:26px;padding-bottom:40px}
+  .casas-topo{display:contents}
+  .casas-topo li:nth-child(2) b,.casas-topo b{font-size:28px;line-height:1.05}
+  .casas-topo li:nth-child(2) b{font-size:24px;line-height:1.225}
+  .accoes{flex-direction:column;align-items:stretch;gap:4px}.accoes .bt{flex:none}.accoes .liga{justify-content:center}
+  .linha{grid-template-columns:1.86fr 1.25fr 1.12fr .68fr;column-gap:clamp(14px,2.2vw,40px);align-items:end;margin-top:clamp(20px,2.5vw,40px)}
+  .fila h2{max-width:none}.peca,.peca.p4{grid-template:auto 158px/100%;gap:14px;margin-top:0!important;align-items:start}.peca img{align-self:end}.p3 img,.p4 img{grid-column:auto;grid-row:auto;margin:0}
+  .peca img{width:100%}.p1 img{width:112%;margin:0 0 -7% -10%}.p4 img{width:118%;max-width:none;margin:0 -9%}
+  .peca h3{font-size:clamp(28px,2.9vw,42px);margin-bottom:6px}
+  .enc-g{grid-template-columns:1.18fr 1fr;column-gap:clamp(36px,5vw,90px);align-items:start}
+  .enc h2{grid-column:1/-1}
+  .mesa{margin:0 0 0 -4%;position:sticky;top:24px}
+  form{margin-top:24px}
+  .duas{grid-template-columns:1.62fr 1fr}
+  .casa.v{grid-template-columns:minmax(290px,1fr) 1.05fr;column-gap:clamp(30px,4vw,70px)}
+  .casa.v>*{grid-column:1}.casa.v h2{grid-column:1/-1}
+  .casa.v iframe{grid-column:2;grid-row:2/span 4;height:100%;min-height:430px}
+  .casa.w h2{display:flex;align-items:flex-end;height:calc(clamp(64px,8.6vw,128px)*1.08)}
+  .casa.w iframe{height:330px}
+  footer{grid-template-columns:1fr auto;align-items:end}
+}
+@media(min-width:761px) and (max-width:1080px){
+  .info{grid-template-columns:1fr 1fr}.linha{grid-template-columns:1.4fr 1fr;row-gap:40px}.peca,.peca.p4{grid-template-rows:auto auto}
+  .p3 img{width:84%}.p4 img{width:66%;margin:0 auto}
+  .casa.v{grid-template-columns:1fr}.casa.v iframe{grid-column:1;grid-row:auto;height:300px;min-height:0}
+  .duas{grid-template-columns:1.2fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="cena">
+    <div class="quadro" id="quadro">
+      <picture>
+        <source media="(min-width:761px)" srcset="img/topo-pc.webp" width="2280" height="855">
+        <img src="img/topo-tel.webp" width="1080" height="1080" alt="Dois letreiros lado a lado: Viana, em letras brancas sobre uma sebe verde, com um pastel de nata grande à frente; e Vianinha, em letras creme sobre azul-ardósia, com uma nata mini.">
+      </picture>
+      <canvas id="ar" aria-hidden="true"></canvas>
+    </div>
+    <button class="canela" id="canela" type="button">Com canela?</button>
+  </div>
+  <div class="info">
+    <div>
+      <h1><span class="so-leitor">Viana e Vianinha: </span>Pastelaria e padaria em Massamá</h1>
+      <p>Duas casas, fabrico próprio desde 1988.</p>
+    </div>
+    <ul class="casas-topo">
+      <li><a href="#viana"><b>Viana</b>Avenida Azedo Gneco, 6<br><span class="estado" data-estado>Das 6h às 20h, domingo até às 19h</span></a></li>
+      <li><a href="#vianinha"><b>Vianinha</b>Avenida Américo Ferrer Lopes<br><span class="estado sem">Horário a confirmar</span></a></li>
+    </ul>
+    <div class="accoes">
+      <a class="bt" href="#encomendar">Encomendar um bolo</a>
+      <a class="liga" href="tel:+351214376095">Ligar 214 376 095</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="fila">
+  <h2>Do maior para o mais pequeno</h2>
+  <div class="linha">
+    <div class="peca p1"><img src="img/pao.webp" width="1350" height="684" loading="lazy" alt="Pão entrançado com sésamo"><div><h3>Pães</h3><p>Somos padaria, além de pastelaria. O entrançado é o que está desenhado no nosso papel de embrulho.</p></div></div>
+    <div class="peca p2"><img src="img/bolo20.webp" width="960" height="656" loading="lazy" alt="Bolo branco com amêndoa laminada à volta, num prato azul"><div><h3>Bolos</h3><p>De aniversário ou sem razão nenhuma. <a href="#encomendar">Encomende o seu</a>.</p></div></div>
+    <div class="peca p3"><img src="img/pastelaria.webp" width="1080" height="684" loading="lazy" alt="Um croissant e um pastel de nata"><div><h3>Pastelaria</h3><p>Croissants e pastéis de nata. As natas também se fazem em mini.</p></div></div>
+    <div class="peca p4"><img src="img/cafe.webp" width="720" height="612" loading="lazy" alt="Chávena de café com pires e colher"><div><h3>Manhãs</h3><p>Café e uma sandes, lá dentro ou na esplanada.</p></div></div>
+  </div>
+</section>
+
+<section class="enc" id="encomendar">
+  <div class="enc-g">
+    <h2>Um bolo do tamanho da festa</h2>
+    <div class="mesa">
+      <div class="palco" id="palco">
+        <img data-n="8" src="img/bolo8.webp" alt="" loading="lazy"><img data-n="12" class="on" src="img/bolo12.webp" alt="" loading="lazy"><img data-n="20" src="img/bolo20.webp" alt="" loading="lazy"><img data-n="30" src="img/bolo30.webp" alt="" loading="lazy"><img data-n="40" src="img/bolo40.webp" alt="" loading="lazy"><img data-n="outra" src="img/pastelaria.webp" alt="" loading="lazy">
+        <div class="frase" id="noBolo" aria-hidden="true">Parabéns!</div>
+        <div class="minis" id="minis" aria-hidden="true"></div>
+      </div>
+      <p class="conta" id="conta" aria-live="polite"></p>
+    </div>
+    <form id="f">
+      <fieldset><legend>O que quer encomendar?</legend>
+        <div class="op">
+          <label><input type="radio" name="que" value="bolo" checked><span>Um bolo</span></label>
+          <label><input type="radio" name="que" value="minis"><span>Natas mini</span></label>
+          <label><input type="radio" name="que" value="outra"><span>Outra coisa</span></label>
+        </div></fieldset>
+      <div id="cOutra" hidden><label class="rot" for="outra">O quê?</label><input type="text" id="outra" maxlength="80" placeholder="Por exemplo, pão para uma festa"></div>
+      <div><div class="pess"><label class="rot" for="n">Para quantas pessoas?</label><output id="nv" for="n">12</output></div><input type="range" id="n" min="6" max="50" value="12"></div>
+      <div id="cFrase"><label class="rot" for="frase">O que escrevemos no bolo?</label><input type="text" id="frase" maxlength="24" placeholder="Parabéns!" autocomplete="off"></div>
+      <div><label class="rot" for="dia">Para que dia?</label><input type="date" id="dia"></div>
+      <fieldset><legend>Onde o vem buscar?</legend>
+        <div class="op onde">
+          <label class="v"><input type="radio" name="casa" value="Viana" checked><span>Viana</span></label>
+          <label class="w"><input type="radio" name="casa" value="Vianinha"><span>Vianinha</span></label>
+        </div></fieldset>
+      <div class="msg">
+        <span class="rot">A mensagem que vai enviar</span>
+        <p id="texto"></p>
+        <a class="bt" id="wa" target="_blank" rel="noopener" href="https://wa.me/351935732944">Abrir no WhatsApp</a>
+        <small>Pode mudar o texto antes de enviar. A encomenda só fica marcada depois de lhe respondermos com o preço.</small>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="duas" aria-label="As duas casas">
+  <div class="casa v" id="viana">
+    <h2>Viana</h2>
+    <address>Avenida Azedo Gneco, 6<br>2745-724 Queluz</address>
+    <div>
+      <p class="estado" data-estado style="padding:0 12px 10px">Horário</p>
+      <table class="hor"><caption class="so-leitor">Horário da Viana</caption><tbody id="hor"></tbody></table>
+    </div>
+    <p class="nota">Horário da ficha do Google, visto em dezembro de 2026, por confirmar com a casa. Em dia de feriado, ligue antes.</p>
+    <div class="ligs"><a class="liga" href="tel:+351214376095">Ligar 214 376 095</a><a class="liga" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Pastelaria+Viana%2C+Avenida+Azedo+Gneco+6%2C+2745-724+Queluz">Como chegar</a></div>
+    <iframe loading="lazy" title="Mapa da Viana" src="https://www.google.com/maps?q=Pastelaria+Viana,+Avenida+Azedo+Gneco+6,+2745-724+Queluz&hl=pt-PT&z=16&output=embed"></iframe>
+  </div>
+  <div class="casa w" id="vianinha">
+    <h2>Vianinha</h2>
+    <address>Avenida Américo Ferrer Lopes<br>2745-715 Queluz<br>(número a confirmar)</address>
+    <p>Horário a confirmar. Se vier de propósito, pergunte antes por WhatsApp.</p>
+    <div class="ligs"><a class="liga" target="_blank" rel="noopener" href="https://wa.me/351935732944?text=Ol%C3%A1!%20A%20que%20horas%20est%C3%A1%20aberta%20a%20Vianinha%20hoje%3F">WhatsApp 935 732 944</a><a class="liga" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Avenida+Am%C3%A9rico+Ferrer+Lopes%2C+2745-715+Queluz">Como chegar</a></div>
+    <iframe loading="lazy" title="Mapa da Vianinha" src="https://www.google.com/maps?q=Avenida+Am%C3%A9rico+Ferrer+Lopes,+2745-715+Queluz&hl=pt-PT&z=16&output=embed"></iframe>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div><b>Viana e Vianinha</b><p><a class="liga" href="https://www.instagram.com/vianapastelaria" target="_blank" rel="noopener">@vianapastelaria no Instagram</a></p></div>
+  <p>As imagens são desenhos feitos para esta página.<br>Demonstração criada pela Brothers Code · <a href="https://brotherscode.pro">brotherscode.pro</a></p>
+</footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* horário da Viana, na hora de Lisboa (0 = domingo) */
+const H=[[6,19],[6,20],[6,20],[6,20],[6,20],[6,20],[6,20]],D=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+function lisboa(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',weekday:'short',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),h:+p.hour+p.minute/60,iso:`${p.year}-${p.month}-${p.day}`}}
+function horario(){const{d,h}=lisboa(),[a,f]=H[d],ab=h>=a&&h<f;
+  const t=ab?`Aberta agora, até às ${f}h`:h<a?`Fechada. Abre hoje às ${a}h`:`Fechada. Abre amanhã às ${H[(d+1)%7][0]}h`;
+  $$('[data-estado]').forEach(e=>{e.textContent=t;e.classList.toggle('aberto',ab)});
+  $('#hor').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr${i===d?' class="hoje"':''}><th scope="row">${D[i]}${i===d?', hoje':''}</th><td>${H[i][0]}h às ${H[i][1]}h</td></tr>`).join('')}
+horario();setInterval(horario,60000);
+
+/* encomenda */
+const f=$('#f'),n=$('#n'),frase=$('#frase'),outra=$('#outra'),dia=$('#dia'),nb=$('#noBolo'),minis=$('#minis');
+/* largura útil do tampo de cada bolo, em fração da largura da imagem */
+const TAMPO={8:.164,12:.221,20:.31,30:.399,40:.474},TOPO={8:37.5,12:37.7,20:38.2,30:38.8,40:39.5};
+{const x=new Date(lisboa().iso+'T12:00:00');x.setDate(x.getDate()+1);dia.min=x.toISOString().slice(0,10)}
+const val=k=>f.elements[k].value;
+const qual=p=>p<10?8:p<16?12:p<25?20:p<35?30:40;
+function escreve(){ // frase no tampo do bolo
+  const t=(frase.value.trim()||'Parabéns!'),k=qual(+n.value),W=$('#palco').clientWidth;
+  let l=[t];if(t.length>10&&t.includes(' ')){const m=t.length/2,i=[...t].map((c,i)=>c===' '?i:-1).filter(i=>i>=0).sort((a,b)=>Math.abs(a-m)-Math.abs(b-m))[0];l=[t.slice(0,i),t.slice(i+1)]}
+  nb.replaceChildren(...l.flatMap((s,i)=>i?[document.createElement('br'),s]:[s]));
+  nb.style.top=TOPO[k]+'%';nb.style.fontSize='100px';
+  const w=nb.offsetWidth/100,fs=Math.min(TAMPO[k]*W/w,TAMPO[k]*W*(l.length>1?.26:.34));nb.style.fontSize=fs+'px'}
+let quantas=0;
+function poeMinis(q){ // uma nata por pessoa, em filas
+  if(q===quantas)return;const c=Math.ceil(Math.sqrt(q*1.3)),r=Math.ceil(q/c),w=Math.min(30,122/(c+.5));
+  const alt=w*.52*1200/820,ini=54-(r-1)*alt/2;let h='';
+  for(let i=0;i<q;i++){const y=Math.floor(i/c),nl=y===r-1?q-c*(r-1):c,x=i%c;
+    h+=`<img src="img/mini${(i*7+y)%3+1}.webp" alt="" style="width:${w}%;left:${50-w*.46+(x-(nl-1)/2)*w*.76}%;top:${ini+y*alt-w*.55}%${i<quantas?';animation:none':''}">`}
+  minis.innerHTML=h;quantas=q}
+function data(){if(!dia.value)return'';return new Date(dia.value+'T12:00:00').toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'})}
+function atualiza(){
+  const q=val('que'),p=+n.value,casa=val('casa'),k=qual(p);$('#nv').textContent=p;
+  $('#cOutra').hidden=q!=='outra';$('#cFrase').hidden=q!=='bolo';
+  $$('#palco>img').forEach(i=>i.classList.toggle('on',i.dataset.n===(q==='bolo'?String(k):q)));
+  nb.style.opacity=q==='bolo'?1:0;minis.classList.toggle('on',q==='minis');
+  if(q==='bolo')escreve();if(q==='minis')poeMinis(p);
+  $('#conta').textContent=q==='bolo'?`Tamanho aproximado para ${p} pessoas`:q==='minis'?`Aqui estão ${p}, uma por pessoa`:'';
+  const o=q==='bolo'?'um bolo':q==='minis'?'natas mini':(outra.value.trim()||'uma coisa');
+  const t=`Olá! Queria encomendar ${o} para ${p} pessoas${dia.value?`, para ${data()}`:''}${q==='bolo'?`, a dizer «${frase.value.trim()||'Parabéns!'}»`:''}. Vou buscar à ${casa}. ${dia.value?'':'Ainda não tenho o dia certo. '}Quanto fica?`;
+  $('#texto').textContent=t;$('#wa').href='https://wa.me/351935732944?text='+encodeURIComponent(t)}
+f.addEventListener('input',atualiza);f.addEventListener('submit',e=>e.preventDefault());atualiza();
+addEventListener('resize',()=>val('que')==='bolo'&&escreve());document.fonts&&document.fonts.ready.then(()=>val('que')==='bolo'&&escreve());
+
+/* vapor e canela sobre as natas */
+const cv=$('#ar'),g=cv.getContext('2d'),quadro=$('#quadro'),mq=matchMedia('(min-width:761px)');
+const POS={pc:[[.343,.672,.092,.075],[.851,.735,.046,.036]],tel:[[.343,.64,.145,.052],[.804,.697,.070,.024]]};
+let W,HH,P,dpr,vis=true,raf=0,graos=[],caidos=[];
+function mede(){const r=quadro.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;HH=r.height;cv.width=W*dpr;cv.height=HH*dpr;P=POS[mq.matches?'pc':'tel'];if(!raf)pinta(performance.now())}
+const bafo=document.createElement('canvas');bafo.width=bafo.height=128;{const b=bafo.getContext('2d'),r=b.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,252,245,.5)');r.addColorStop(.5,'rgba(255,252,245,.17)');r.addColorStop(1,'rgba(255,252,245,0)');b.fillStyle=r;b.fillRect(0,0,128,128)}
+function vapor(t){P.forEach(([x,y,rx],i)=>{const T=i?7:9.5,alto=rx*W*(i?2.5:2.05),R=rx*W;
+  for(let fio=0;fio<3;fio++)for(let k=0;k<26;k++){const u=(t/1000/T+k/26+fio*.013)%1,s=fio*2.4+i*1.3;
+    const lado=(Math.sin(u*4.2-t/2300+s)*.30+Math.sin(u*8.5-t/1500+s*2)*.10)*Math.pow(u,.8);
+    const px=x*W+R*((fio-1)*.36*(1-u*.35)+lado),py=y*HH-u*alto,z=R*(.10+.40*u);
+    const sopro=.55+.45*Math.sin(t/3100+fio*2.1+i+u*3);
+    g.globalAlpha=Math.min(1,u*5)*Math.pow(1-u,1.3)*.36*sopro;g.drawImage(bafo,px-z,py-z,z*2,z*2)}});g.globalAlpha=1}
+function pinta(t){g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,HH);
+  for(const c of caidos)grao(c.x*W,c.y*HH,c.r*W,c.c);
+  graos=graos.filter(q=>{const u=(t-q.t0)/q.d;if(u<0)return true;if(u>=1){caidos.push(q);return false}
+    grao(q.x*W+Math.sin(u*4+q.s)*3*(1-u),(q.y-(1-u*u)*.26)*HH,q.r*W,q.c);return true});
+  if(!calmo)vapor(t)}
+function grao(x,y,r,c){g.fillStyle=c;g.beginPath();g.ellipse(x,y,r*1.15,r*.8,0,0,7);g.fill()}
+function volta(t){pinta(t);raf=vis&&!calmo?requestAnimationFrame(volta):0}
+const TONS=['rgba(96,38,12,.78)','rgba(122,54,20,.72)','rgba(70,26,9,.8)'];
+$('#canela').addEventListener('click',()=>{const a=performance.now(),b=$('#canela');
+  if(caidos.length>900){caidos=[];b.textContent='Com canela?';if(!raf)pinta(a);return}
+  P.forEach(([x,y,rx,ry],i)=>{for(let k=0;k<(i?150:330);k++){const q=Math.random()*6.283,z=Math.sqrt(Math.random())*.86;
+    const o={x:x+Math.cos(q)*z*rx,y:y+Math.sin(q)*z*ry,r:(mq.matches?.0007:.0014)*(.6+Math.random()*1.1),t0:a+Math.random()*1500,d:600+Math.random()*350,s:Math.random()*6,c:TONS[k%3]};
+    calmo?caidos.push(o):graos.push(o)}});
+  b.textContent=caidos.length+graos.length>900?'Assim já chega':'Mais um bocadinho?';if(calmo)pinta(a)});
+mq.addEventListener('change',()=>{caidos=[];graos=[]});
+new ResizeObserver(mede).observe(quadro);
+new IntersectionObserver(([e])=>{vis=e.isIntersecting&&!document.hidden;if(vis&&!raf&&!calmo)raf=requestAnimationFrame(volta)}).observe(cv);
+document.addEventListener('visibilitychange',()=>{vis=!document.hidden;if(vis&&!raf&&!calmo)raf=requestAnimationFrame(volta)});
+})();
+</script>
+</body>
+</html>
