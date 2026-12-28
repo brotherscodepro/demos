@@ -47,7 +47,6 @@ h2{font-size:clamp(38px,5vw,68px)}
 .estado{font-weight:700}
 .estado::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;margin-right:.45em;background:#a33a22}
 .estado.aberto::before{background:#3d8a2c}
-.estado.sem::before,.casa .estado.sem::before{display:none}
 .casa .estado::before{background:#ea8a68}.casa .estado.aberto::before{background:#9fd672}
 .accoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
 .accoes .bt{flex:1 1 100%}
@@ -185,7 +184,7 @@ footer p{font-size:16px}
     </div>
     <ul class="casas-topo">
       <li><a href="#viana"><b>Viana</b>Avenida Azedo Gneco, 6<br><span class="estado" data-estado="v">Das 6h às 20h, domingo até às 19h</span></a></li>
-      <li><a href="#vianinha"><b>Vianinha</b>Avenida Américo Ferrer Lopes, 13<br><span class="estado" data-estado="w">De terça a sábado, das 7h às 19h</span></a></li>
+      <li><a href="#vianinha"><b>Vianinha</b>Avenida Américo Ferrer Lopes, 13<br><span class="estado" data-estado="w">De terça a domingo, das 7h às 19h</span></a></li>
     </ul>
     <div class="accoes">
       <a class="bt" href="#encomendar">Encomendar um bolo</a>
@@ -261,8 +260,8 @@ footer p{font-size:16px}
       <p class="estado" data-estado="w" style="padding:0 12px 10px">Horário</p>
       <table class="hor"><caption class="so-leitor">Horário da Vianinha</caption><tbody id="hor-w"></tbody></table>
     </div>
-    <p class="nota">Falta confirmar o horário de domingo. Se vier nesse dia ou num feriado, pergunte antes por WhatsApp.</p>
-    <div class="ligs"><a class="liga" target="_blank" rel="noopener" href="https://wa.me/351935732944?text=Ol%C3%A1!%20A%20Vianinha%20est%C3%A1%20aberta%20neste%20domingo%3F">WhatsApp 935 732 944</a><a class="liga" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Avenida+Am%C3%A9rico+Ferrer+Lopes+13%2C+Massam%C3%A1%2C+2745-715+Queluz">Como chegar</a></div>
+    <p class="nota">Horário da ficha do Google, visto em dezembro de 2026, por confirmar com a casa. Em dia de feriado, pergunte antes por WhatsApp.</p>
+    <div class="ligs"><a class="liga" target="_blank" rel="noopener" href="https://wa.me/351935732944?text=Ol%C3%A1!%20A%20Vianinha%20est%C3%A1%20aberta%20no%20feriado%3F">WhatsApp 935 732 944</a><a class="liga" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Avenida+Am%C3%A9rico+Ferrer+Lopes+13%2C+Massam%C3%A1%2C+2745-715+Queluz">Como chegar</a></div>
     <iframe loading="lazy" title="Mapa da Vianinha" src="https://www.google.com/maps?q=Avenida+Am%C3%A9rico+Ferrer+Lopes+13,+Massam%C3%A1,+2745-715+Queluz&hl=pt-PT&z=16&output=embed"></iframe>
   </div>
 </section>
@@ -278,20 +277,19 @@ footer p{font-size:16px}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* horário das duas casas, na hora de Lisboa (0 = domingo; null = encerrada; 0 = por confirmar) */
-const HOR={v:[[6,19],[6,20],[6,20],[6,20],[6,20],[6,20],[6,20]],w:[0,null,[7,19],[7,19],[7,19],[7,19],[7,19]]},D=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+/* horário das duas casas, na hora de Lisboa (0 = domingo; null = encerrada) */
+const HOR={v:[[6,19],[6,20],[6,20],[6,20],[6,20],[6,20],[6,20]],w:[[7,19],null,[7,19],[7,19],[7,19],[7,19],[7,19]]},D=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 function lisboa(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',weekday:'short',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
   return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),h:+p.hour+p.minute/60,iso:`${p.year}-${p.month}-${p.day}`}}
 function frase_estado(H,d,h){const x=H[d],am=H[(d+1)%7];
-  if(x===0)return'Domingo por confirmar';
   if(x&&h>=x[0]&&h<x[1])return`Aberta agora, até às\u00a0${x[1]}h`;
   if(x&&h<x[0])return`Fechada. Abre hoje às\u00a0${x[0]}h`;
   const ini=x?'Fechada.':'Encerrada hoje.';
-  return am?`${ini} Abre amanhã às\u00a0${am[0]}h`:am===null?`${ini} Abre ${D[(d+2)%7].toLowerCase()} às\u00a0${H[(d+2)%7][0]}h`:`${ini} Domingo por confirmar`}
+  return am?`${ini} Abre amanhã às\u00a0${am[0]}h`:`${ini} Abre ${D[(d+2)%7].toLowerCase()} às\u00a0${H[(d+2)%7][0]}h`}
 function horario(){const{d,h}=lisboa();
   for(const c in HOR){const H=HOR[c],t=frase_estado(H,d,h);
-    $$(`[data-estado="${c}"]`).forEach(e=>{e.textContent=t;e.classList.toggle('aberto',t.startsWith('Aberta'));e.classList.toggle('sem',H[d]===0)});
-    $('#hor-'+c).innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr${i===d?' class="hoje"':''}><th scope="row">${D[i]}${i===d?', hoje':''}</th><td>${H[i]?`${H[i][0]}h às ${H[i][1]}h`:H[i]===null?'Encerrada':'Por confirmar'}</td></tr>`).join('')}}
+    $$(`[data-estado="${c}"]`).forEach(e=>{e.textContent=t;e.classList.toggle('aberto',t.startsWith('Aberta'))});
+    $('#hor-'+c).innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr${i===d?' class="hoje"':''}><th scope="row">${D[i]}${i===d?', hoje':''}</th><td>${H[i]?`${H[i][0]}h às ${H[i][1]}h`:'Encerrada'}</td></tr>`).join('')}}
 horario();setInterval(horario,60000);
 
 /* encomenda */
