@@ -10,6 +10,7 @@ import functools
 import http.server
 import json
 import os
+import re
 import sys
 import threading
 
@@ -95,7 +96,25 @@ def main(slug):
         problemas.append("falta o <meta name=\"robots\" content=\"noindex\">")
     if "brotherscode.pro" not in html:
         problemas.append("falta o rodapé da Brothers Code")
-    peso = sum(os.path.getsize(os.path.join(p, f)) for p, _, fs in os.walk(pasta) for f in fs)
+    # imagem que aparece quando se manda o link numa mensagem
+    og = dict(re.findall(r'<meta property="og:([\w:]+)" content="([^"]*)"', html))
+    falta = ["og:" + k for k in ("title", "description", "url", "image", "image:width", "image:height", "image:alt") if not og.get(k)]
+    if falta:
+        problemas.append("imagem do link: falta " + ", ".join(falta))
+    elif og["image"] != f"https://brotherscodepro.github.io/demos/{slug}/img/partilha.jpg":
+        problemas.append("imagem do link: o og:image tem de ser o endereço completo de img/partilha.jpg desta demo")
+    partilha = os.path.join(pasta, "img", "partilha.jpg")
+    if not os.path.isfile(partilha):
+        problemas.append("imagem do link: falta img/partilha.jpg (1200×630)")
+    else:
+        folhas.append(partilha)
+        medida, tamanho = Image.open(partilha).size, os.path.getsize(partilha)
+        if medida != (1200, 630):
+            problemas.append(f"imagem do link: tem {medida[0]}×{medida[1]} e devia ter 1200×630")
+        if tamanho > 200 * 1024:
+            problemas.append(f"imagem do link: pesa {tamanho // 1024} KB (máximo 200 KB)")
+    # a imagem do link não conta, porque a página não a carrega
+    peso = sum(os.path.getsize(os.path.join(p, f)) for p, _, fs in os.walk(pasta) for f in fs if f != "partilha.jpg")
     if peso > 900_000:
         problemas.append(f"a página pesa {peso // 1024} KB (tenta ficar abaixo de 900 KB)")
 

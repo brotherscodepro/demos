@@ -18,6 +18,11 @@ acabada do que três razoáveis: usa o tempo que for preciso.
 - Fotos: NÃO usar fotos do negócio tiradas do Google, Instagram ou Facebook. Usar desenhos próprios
   do tipo de negócio, ou as fotos que o André anexar (ficam em `<slug>/img/`).
 - Rodapé: "Demonstração criada pela Brothers Code · brotherscode.pro" e `<meta name="robots" content="noindex">`.
+- Imagem do link: `<slug>/img/partilha.jpg`, com 1200×630 e até 200 KB. Aparece quando o André manda o link numa
+  mensagem, por isso é o que o dono vê ainda antes de abrir a página. Faz-se com o desenho do topo da própria página e o
+  nome do negócio bem legível, sem botões nem "aberto agora". No `<head>` vão `og:title`, `og:description` ("Demonstração
+  de site criada pela Brothers Code."), `og:url`, `og:image` (endereço completo), `og:image:width`, `og:image:height`,
+  `og:image:alt` e `twitter:card`, como nas demos que já existem.
 - Atualizar a lista em `index.html` da raiz com o novo demo.
 
 ## Como se faz uma demo
@@ -83,7 +88,9 @@ alguma coisa que não mostrarias com orgulho.
 - `ver.py` não aponta problemas (o mapa pode aparecer vazio aqui, é normal);
 - passaste pelas folhas todas depois da última alteração;
 - todos os factos têm fonte ou estão marcados como exemplo;
+- a imagem do link está feita, abriste-a para ver se está bonita e o endereço dela responde no site publicado;
 - o rodapé, o `noindex` e a lista da raiz estão feitos.
 
 ## Alterar uma demo que já existe
 Muda só o que foi pedido, no mesmo estilo, e corre o passo 4 pelo menos uma vez antes de entregar.
+Se o topo da página mudar, refaz também a imagem do link.
